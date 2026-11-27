@@ -190,30 +190,3 @@ form button:hover {
     color: #876c77;
     text-decoration: none;
 }
-
-/* RESPONSIVE */
-
-@media (max-width: 600px) {
-    .login-box {
-        padding: 25px;
-    }
-
-    .login-box h1 {
-        font-size: 23px;
-    }
-
-    .password-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .footer {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .footer div {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-}

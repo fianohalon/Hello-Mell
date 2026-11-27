@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riwayat Reservasi | Hello Mell</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #fffaf5;
+    color: #5b4149;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #fffaf5;
+    border-bottom: 1px solid #f0e3e5;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #d88eaa;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 14px;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: #bd718f;
+}
+
+.register-btn {
+    background-color: #d88eaa;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.register-btn:hover {
+    background-color: #bd718f;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 24px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* LAYOUT */
+.container {
+    display: flex;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    height: fit-content;
+}
+
+.sidebar h3 {
+    margin-bottom: 20px;
+    color: #d88eaa;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #fce8ef;
+    color: #bd718f;
+}
+
+.logout {
+    margin-top: 20px;
+    border: none;
+    background: #d88eaa;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.logout:hover {
+    background: #bd718f;
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+}
+
+.page-title {
+    margin-bottom: 25px;
+}
+
+.page-title h1 {
+    font-size: 28px;
+    color: #bd718f;
+    margin-bottom: 10px;
+}
+
+.page-title p {
+    color: #88767b;
+    line-height: 1.6;
+}
+
+/* BOOKING CARD */
+.booking-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.booking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.booking-header h3 {
+    color: #bd718f;
+}
+
+.status {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.selesai {
+    background: #e6f3e8;
+    color: #477a52;
+}
+
+.dibatalkan {
+    background: #fce8ef;
+    color: #bd718f;
+}
+
+.booking-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.info-item {
+    background: #fffaf5;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.info-item p {
+    font-size: 13px;
+    color: #a58b93;
+    margin-bottom: 8px;
+}
+
+.info-item h4 {
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.total {
+    border-top: 1px solid #f0e3e5;
+    margin-top: 20px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total h4 {
+    color: #bd718f;
+}
+
+.total p {
+    font-weight: bold;
+}
+
+/* FOOTER */
+.footer {
+    background-color: #f8e8ed;
+    padding: 45px 8% 20px;
+    margin-top: 40px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+.footer h2,
+.footer h3 {
+    color: #b76e89;
+    margin-bottom: 15px;
+}
+
+.footer h2 {
+    font-size: 23px;
+}
+
+.footer h3 {
+    font-size: 16px;
+}
+
+.footer p,
+.footer a {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer a {
+    display: block;
+    color: #59434b;
+    margin-bottom: 5px;
+}
+
+.footer a:hover {
+    color: #d98ca8;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #e5cbd5;
+    margin-top: 30px;
+    padding-top: 20px;
+    color: #876c77;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+        Hello <span>Mell.</span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="ikibrandae.html">Beranda</a>
+        <a href="ikikatalog.html">Katalog</a>
+        <a href="ikidaftarharga.html">Daftar Harga</a>
+        <a href="profilewong.html">Portofolio Nail Artist</a>
+        <a href="cetadmin.html">Chat Admin</a>
+    </nav>
+
+    <div class="nav-buttons" id="navButtons">
+        <a href="login.html" class="register-btn">Masuk</a>
+    </div>
+
+</header>
+
+<!-- HALAMAN RIWAYAT -->
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h3>Menu Pengguna</h3>
+
+        <a href="profilpengguna.html">Profil</a>
+        <a href="riwayat.html" class="active">Riwayat</a>
+        <a href="reservasiaktif.html">Reservasi Aktif</a>
+
+        <button class="logout" onclick="logout()">Keluar</button>
+
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+        <div class="page-title">
+            <h1>Riwayat Reservasi</h1>
+            <p>Daftar reservasi yang telah selesai atau dibatalkan.</p>
+        </div>
+
+        <!-- RESERVASI SELESAI -->
+        <div class="booking-card">
+
+            <div class="booking-header">
+                <span class="status selesai">Selesai</span>
+            </div>
+
+            <div class="booking-info">
+
+                <div class="info-item">
+                    <p>Desain Nail Art</p>
+                    <h4>Pink Blossom</h4>
+                </div>
+
+                <div class="info-item">
+                    <p>Tanggal</p>
+                    <h4>20 November 2026</h4>
+                </div>
+
+                <div class="info-item">
+                    <p>Waktu</p>
+                    <h4>10.00 WIB</h4>
+                </div>
+
+                <div class="info-item">
+                    <p>Lokasi</p>
+                    <h4>Studio Hello Mell</h4>
+                </div>
+
+                <div class="info-item">
+                    <p>Status Pembayaran</p>
+                    <h4>Lunas</h4>
+                </div>
+
+                <div class="info-item">
+                    <p>Status Reservasi</p>
+                    <h4>Selesai</h4>
+                </div>
+
+            </div>
+
+            <div class="total">
+                <h4>Total Harga</h4>
+                <p>Rp65.000</p>
+            </div>
+
+        </div>
+
+        <!-- RESERVASI DIBATALKAN -->
+        <div class="booking-card">
+
+            <div class="booking-header">
+                <span class="status dibatalkan">Dibatalkan</span>
+            </div>
+
+            <div class="booking-info">
+
+                <div class="info-item">
+                    <p>Desain Nail Art</p>
+                    <h4>French Tip</h4>
+                </div>
+
+                <div class="info-item">
+                    <p>Tanggal</p>
+                    <h4>18 November 2026</h4>
+                </div>
+
+                <div class="info-item">
+                    <p>Waktu</p>
+                    <h4>13.00 WIB</h4>
+                </div>
+
+                <div class="info-item">
+                    <p>Lokasi</p>
+                    <h4>Studio Hello Mell</h4>
+                </div>
+
+                <div class="info-item">
+                    <p>Status Pembayaran</p>
+                    <h4>Belum Dibayar</h4>
+                </div>
+
+                <div class="info-item">
+                    <p>Status Reservasi</p>
+                    <h4>Dibatalkan</h4>
+                </div>
+
+            </div>
+
+            <div class="total">
+                <h4>Total Harga</h4>
+                <p>Rp75.000</p>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-about">
+            <h2>Hello Mell</h2>
+
+            <p>
+                Hello Mell menyediakan layanan nail art dengan
+                berbagai desain menarik untuk mempercantik kuku
+                dan menunjang penampilanmu.
+            </p>
+        </div>
+
+        <div class="footer-hours">
+            <h3>Jam Operasional</h3>
+            <p>Setiap Hari</p>
+            <p>09.00 - 18.00 WIB</p>
+        </div>
+
+        <div class="footer-address">
+            <h3>Alamat</h3>
+            <p>Alamat usaha Hello Mell</p>
+        </div>
+
+        <div class="footer-social">
+            <h3>Sosial Media</h3>
+
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">WhatsApp</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Hello Mell. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// NAVBAR LOGIN
+let statusLogin = localStorage.getItem("statusLogin");
+let navButtons = document.getElementById("navButtons");
+
+if (statusLogin == "true") {
+    navButtons.innerHTML = '<a href="profilpengguna.html" class="register-btn">Profil</a>';
+} else {
+    navButtons.innerHTML = '<a href="login.html" class="register-btn">Masuk</a>';
+}
+
+// LOGOUT
+function logout() {
+    if (confirm("Apakah kamu yakin ingin keluar?")) {
+        localStorage.setItem("statusLogin", "false");
+        window.location.href = "ikibrandae.html";
+    }
+}
+
+</script>
+
+</body>
+</html>

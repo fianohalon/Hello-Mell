@@ -229,54 +229,6 @@
         .footer-bottom p {
             font-size: 13px;
         }
-
-        /* RESPONSIVE */
-        @media (max-width: 900px) {
-            .chat-content {
-                grid-template-columns: 1fr 2fr;
-            }
-
-            .footer-container {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .navbar {
-                flex-wrap: wrap;
-            }
-
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-                padding: 20px 0;
-            }
-
-            .nav-links.show {
-                display: flex;
-            }
-
-            .menu-btn {
-                display: block;
-            }
-
-            .chat-content {
-                grid-template-columns: 1fr;
-            }
-
-            .chat-room {
-                height: 300px;
-            }
-
-            .footer-container {
-                grid-template-columns: 1fr;
-            }
-
-            .footer {
-                padding: 40px 6% 20px;
-            }
-        }
     </style>
 </head>
 
@@ -300,8 +252,6 @@
         <div class="nav-buttons" id="navButtons">
             <a href="login.html" class="register-btn">Masuk</a>
         </div>
-
-        <button class="menu-btn" onclick="toggleMenu()">☰</button>
 
     </header>
 

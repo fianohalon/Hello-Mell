@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking | Hello Mell</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fffaf5;
+    color: #5b4149;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #fffaf5;
+    border-bottom: 1px solid #f0e3e5;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #d88eaa;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #bd718f;
+}
+
+.register-btn {
+    background: #d88eaa;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.register-btn:hover {
+    background: #bd718f;
+}
+
+.container {
+    width: 90%;
+    max-width: 800px;
+    margin: 50px auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.deskripsi {
+    text-align: center;
+    color: #967780;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #bd718f;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ead8df;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-family: Arial;
+    background: white;
+    color: #5b4149;
+}
+
+input:focus, select:focus {
+    outline: 1px solid #d88eaa;
+}
+
+.design-box {
+    background: #fff5f8;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.design-box p {
+    margin-bottom: 10px;
+}
+
+.harga {
+    color: #bd718f;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.payment {
+    border: 1px solid #ead8df;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.payment input {
+    width: auto;
+    margin: 0 10px 0 0;
+}
+
+.payment label {
+    display: inline;
+    cursor: pointer;
+}
+
+.payment:has(input:checked) {
+    border: 2px solid #d88eaa;
+    background: #fff5f8;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background: #d88eaa;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #bd718f;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #967780;
+    border-top: 1px solid #f0e3e5;
+    margin-top: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Hello <span>Mell.</span></div>
+
+    <nav class="nav-links">
+        <a href="ikibrandae.html">Beranda</a>
+        <a href="ikikatalog.html">Katalog</a>
+        <a href="ikidaftarharga.html">Daftar Harga</a>
+        <a href="profilewong.html">Portofolio Nail Artist</a>
+        <a href="cetadmin.html">Chat Admin</a>
+    </nav>
+
+    <div id="navButtons"></div>
+</header>
+
+<div class="container">
+
+    <h1>Booking Online</h1>
+    <p class="deskripsi">
+        Isi data booking kamu dan nikmati nail art pilihanmu!
+    </p>
+
+    <form id="formBooking">
+
+        <div class="card">
+            <h2>Detail Nail Art</h2>
+
+            <div class="design-box">
+                <p>Desain: <strong id="namaDesain">-</strong></p>
+                <p class="harga" id="hargaDesain">Rp0</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Data Pelanggan</h2>
+
+            <label>Nama Lengkap</label>
+            <input type="text" id="nama" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Nomor WhatsApp</label>
+            <input type="tel" id="whatsapp" required>
+        </div>
+
+        <div class="card">
+            <h2>Jadwal Reservasi</h2>
+
+            <label>Tanggal Reservasi</label>
+            <input type="date" id="tanggal" required>
+
+            <label>Jam Reservasi</label>
+            <select id="jam" required>
+                <option value="">Pilih Jam</option>
+                <option>09.00 WIB</option>
+                <option>10.00 WIB</option>
+                <option>11.00 WIB</option>
+                <option>13.00 WIB</option>
+                <option>14.00 WIB</option>
+                <option>15.00 WIB</option>
+                <option>16.00 WIB</option>
+            </select>
+
+            <label>Lokasi Reservasi</label>
+            <select id="lokasi" required>
+                <option value="">Pilih Lokasi</option>
+                <option value="Studio Hello Mell">Studio Hello Mell</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <h2>Metode Pembayaran</h2>
+
+            <div class="payment">
+                <input type="radio" name="pembayaran" value="Bayar di Tempat" id="cash" required>
+                <label for="cash">Bayar di Tempat</label>
+            </div>
+
+            <div class="payment">
+                <input type="radio" name="pembayaran" value="Transfer" id="transfer">
+                <label for="transfer">Transfer Bank</label>
+            </div>
+        </div>
+
+        <button type="submit">Konfirmasi Booking</button>
+
+    </form>
+</div>
+
+<footer>
+    <p>© 2026 Hello Mell Nail Art Studio</p>
+</footer>
+
+<script>
+// Navbar login
+let statusLogin = localStorage.getItem("statusLogin");
+let navButtons = document.getElementById("navButtons");
+
+if (statusLogin == "true") {
+    navButtons.innerHTML = '<a href="profilpengguna.html" class="register-btn">Profil</a>';
+} else {
+    navButtons.innerHTML = '<a href="login.html" class="register-btn">Masuk</a>';
+}
+
+// Data desain
+let desain = {
+    "milky-nude": ["Milky Nude", 50000],
+    "pink-blossom": ["Pink Blossom", 65000],
+    "french-chic": ["French Tip", 75000],
+    "sweet-ribbon": ["Sweet Ribbon", 80000],
+    "midnight-glam": ["Midnight Glam", 90000],
+    "pearl-elegance": ["Pearl Elegance", 100000],
+    "cherry-blossom": ["Cherry Blossom", 85000],
+    "lavender-dream": ["Lavender Dream", 90000],
+    "ocean-pearl": ["Ocean Pearl", 95000],
+    "red-velvet": ["Red Velvet", 100000],
+    "daisy-garden": ["Daisy Garden", 85000],
+    "chrome-silver": ["Chrome Silver", 110000]
+};
+
+// Ambil desain dari URL
+let params = new URLSearchParams(window.location.search);
+let pilihan = params.get("design");
+
+if (desain[pilihan]) {
+    document.getElementById("namaDesain").textContent = desain[pilihan][0];
+
+    document.getElementById("hargaDesain").textContent =
+        "Rp" + desain[pilihan][1].toLocaleString("id-ID");
+} else {
+    document.getElementById("namaDesain").textContent = "Desain tidak ditemukan";
+}
+
+// Batas tanggal booking
+let tanggalInput = document.getElementById("tanggal");
+let hariIni = new Date();
+
+let tahun = hariIni.getFullYear();
+let bulan = String(hariIni.getMonth() + 1).padStart(2, "0");
+let hari = String(hariIni.getDate()).padStart(2, "0");
+
+tanggalInput.min = tahun + "-" + bulan + "-" + hari;
+
+// Simpan booking
+document.getElementById("formBooking").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!desain[pilihan]) {
+        alert("Desain nail art tidak ditemukan!");
+        return;
+    }
+
+    let metode = document.querySelector('input[name="pembayaran"]:checked');
+
+    if (!metode) {
+        alert("Pilih metode pembayaran!");
+        return;
+    }
+
+    let booking = {
+        id: "HM-" + Date.now(),
+        nama: document.getElementById("nama").value,
+        email: document.getElementById("email").value,
+        whatsapp: document.getElementById("whatsapp").value,
+        desain: desain[pilihan][0],
+        harga: desain[pilihan][1],
+        tanggal: document.getElementById("tanggal").value,
+        jam: document.getElementById("jam").value,
+        lokasi: document.getElementById("lokasi").value,
+        pembayaran: metode.value,
+        status: "Menunggu Konfirmasi",
+        statusPembayaran: "Belum Dibayar"
+    };
+
+    let daftarBooking = JSON.parse(localStorage.getItem("bookingHelloMell")) || [];
+
+    daftarBooking.push(booking);
+
+    localStorage.setItem("bookingHelloMell", JSON.stringify(daftarBooking));
+
+    if (metode.value == "Bayar di Tempat") {
+        alert("Booking berhasil disimpan!");
+        window.location.href = "terimakasih.html";
+    } else {
+        window.location.href = "bayartransfer.html";
+    }
+});
+</script>
+
+</body>
+</html>
