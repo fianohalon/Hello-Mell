@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Chat | Hello Mell Admin</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff8fa;
+    color: #5b4149;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 220px;
+    background: #fdeef3;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #d88eaa;
+}
+
+.menu a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    color: #5b4149;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #d88eaa;
+    color: white;
+}
+
+.admin-profile {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.admin-profile h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.admin-profile p {
+    font-size: 12px;
+    color: #927d85;
+    margin-bottom: 15px;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: white;
+    color: #5b4149;
+    cursor: pointer;
+}
+
+.main {
+    flex: 1;
+    padding: 25px 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #927d85;
+}
+
+.studio-status {
+    background: #fde8ef;
+    color: #a95f7c;
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.deskripsi {
+    font-size: 14px;
+    color: #927d85;
+    margin-bottom: 25px;
+}
+
+.chat-container {
+    display: flex;
+    height: 650px;
+    max-height: calc(100vh - 180px);
+    min-height: 450px;
+    background: white;
+}
+
+/* BAGIAN DAFTAR CHAT */
+
+.daftar-chat {
+    width: 280px;
+    border-right: 1px solid #eee2e4;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.judul-chat {
+    padding: 20px;
+    border-bottom: 1px solid #eee2e4;
+}
+
+.judul-chat h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.judul-chat p {
+    font-size: 12px;
+    color: #927d85;
+}
+
+.list-chat {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.chat-pelanggan {
+    padding: 17px;
+    border-bottom: 1px solid #f5e9ed;
+    cursor: pointer;
+}
+
+.chat-pelanggan:hover {
+    background: #fff8fa;
+}
+
+.chat-pelanggan.active {
+    background: #fdeef3;
+}
+
+.chat-pelanggan h4 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.chat-pelanggan p {
+    font-size: 12px;
+    color: #927d85;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* BAGIAN PESAN */
+
+.ruang-chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.header-pesan {
+    padding: 20px;
+    border-bottom: 1px solid #eee2e4;
+}
+
+.header-pesan h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.header-pesan p {
+    font-size: 12px;
+    color: #927d85;
+}
+
+.pesan {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #fffafc;
+}
+
+.bubble {
+    max-width: 75%;
+    padding: 12px 15px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+
+.bubble p {
+    margin-bottom: 5px;
+}
+
+.bubble small {
+    display: block;
+    font-size: 10px;
+    opacity: 0.7;
+    text-align: right;
+}
+
+.customer {
+    background: white;
+    align-self: flex-start;
+}
+
+.admin {
+    background: #fdeef3;
+    align-self: flex-end;
+}
+
+.form-pesan {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid #eee2e4;
+    background: white;
+}
+
+.form-pesan input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ead5dc;
+    outline: none;
+    color: #5b4149;
+}
+
+.form-pesan input:focus {
+    border-color: #d88eaa;
+}
+
+.form-pesan button {
+    padding: 12px 20px;
+    border: none;
+    background: #d88eaa;
+    color: white;
+    cursor: pointer;
+}
+
+.form-pesan button:hover {
+    background: #bd718f;
+}
+
+.belum-chat {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #927d85;
+    text-align: center;
+    font-size: 14px;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="logo">Hello <span>Mell.</span></div>
+
+        <nav class="menu">
+            <a href="dasbor.html">Dashboard</a>
+            <a href="kelolareservasi.html">Reservasi</a>
+            <a href="kelolakatalog.html">Kelola Katalog</a>
+            <a href="kelolaharga.html">Kelola Harga</a>
+            <a href="cet.html" class="active">Live Chat</a>
+            <a href="kelolastaff.html">Kelola Staff</a>
+        </nav>
+
+        <div class="admin-profile">
+            <h4>Mellisa Putri</h4>
+            <p>Super Admin</p>
+            <button class="logout-btn" onclick="logoutAdmin()">Keluar Portal</button>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div class="breadcrumb">Admin / Live Chat</div>
+            <div class="studio-status">● Status Studio: Buka • 10.00 - 20.00 WIB</div>
+        </div>
+
+        <h1>Live Chat</h1>
+        <p class="deskripsi">
+            Melayani pertanyaan dan pesan dari pelanggan Hello Mell.
+        </p>
+
+        <div class="chat-container">
+
+            <!-- DAFTAR PELANGGAN -->
+
+            <div class="daftar-chat">
+
+                <div class="judul-chat">
+                    <h3>Percakapan</h3>
+                    <p>Daftar pesan pelanggan</p>
+                </div>
+
+                <div class="list-chat" id="listChat"></div>
+
+            </div>
+
+            <!-- RUANG PESAN -->
+
+            <div class="ruang-chat" id="ruangChat">
+
+                <div class="belum-chat">
+                    Pilih percakapan untuk mulai membalas pesan.
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+// DATA CHAT AWAL
+
+let chatAwal = [
+    {
+        id: 1,
+        nama: "Nadia",
+        pesan: [
+            {
+                isi: "Halo kak, mau tanya harga kalo custom.",
+                pengirim: "customer",
+                waktu: "10.00"
+            },
+            {
+                isi: "Halo! Boleh kak, mau tanya desain yang mana?",
+                pengirim: "admin",
+                waktu: "10.05"
+            }
+        ]
+    },
+
+    {
+        id: 3,
+        nama: "Alya",
+        pesan: [
+            {
+                isi: "Kak, kalau tambah charm berapa ya?",
+                pengirim: "customer",
+                waktu: "10.30"
+            }
+        ]
+    }
+];
+
+// MENYIMPAN DAN MEMBACA DATA
+
+let dataChat = JSON.parse(localStorage.getItem("chatHelloMell")) || chatAwal;
+
+let chatAktif = null;
+
+// MENYIMPAN CHAT
+
+function simpanChat() {
+    localStorage.setItem("chatHelloMell", JSON.stringify(dataChat));
+}
+
+// MENAMPILKAN DAFTAR CHAT
+
+function tampilkanListChat() {
+
+    let list = document.getElementById("listChat");
+
+    list.innerHTML = "";
+
+    dataChat.forEach(function(chat) {
+
+        let pesanTerakhir = chat.pesan.length > 0
+            ? chat.pesan[chat.pesan.length - 1].isi
+            : "Belum ada pesan";
+
+        list.innerHTML += `
+            <div class="chat-pelanggan ${chatAktif === chat.id ? 'active' : ''}"
+            onclick="pilihChat(${chat.id})">
+
+                <h4>${chat.nama}</h4>
+                <p>${pesanTerakhir}</p>
+
+            </div>
+        `;
+    });
+}
+
+// MEMILIH CHAT
+
+function pilihChat(id) {
+
+    chatAktif = id;
+
+    tampilkanListChat();
+
+    let chat = dataChat.find(function(item) {
+        return item.id === id;
+    });
+
+    let ruang = document.getElementById("ruangChat");
+
+    ruang.innerHTML = `
+        <div class="header-pesan">
+            <h3>${chat.nama}</h3>
+            <p>Pelanggan Hello Mell</p>
+        </div>
+
+        <div class="pesan" id="isiPesan"></div>
+
+        <form class="form-pesan" onsubmit="kirimPesan(event)">
+            <input type="text" id="inputPesan"
+            placeholder="Tulis pesan..."
+            autocomplete="off">
+
+            <button type="submit">Kirim</button>
+        </form>
+    `;
+
+    tampilkanPesan();
+}
+
+// MENAMPILKAN ISI PESAN
+
+function tampilkanPesan() {
+
+    let chat = dataChat.find(function(item) {
+        return item.id === chatAktif;
+    });
+
+    let isi = document.getElementById("isiPesan");
+
+    isi.innerHTML = "";
+
+    chat.pesan.forEach(function(pesan) {
+
+        let kelas = pesan.pengirim === "admin" ? "admin" : "customer";
+
+        isi.innerHTML += `
+            <div class="bubble ${kelas}">
+                <p>${pesan.isi}</p>
+                <small>${pesan.waktu}</small>
+            </div>
+        `;
+    });
+
+    isi.scrollTop = isi.scrollHeight;
+}
+
+// MENGIRIM PESAN
+
+function kirimPesan(event) {
+
+    event.preventDefault();
+
+    let input = document.getElementById("inputPesan");
+    let isi = input.value.trim();
+
+    if (isi === "") {
+        return;
+    }
+
+    let sekarang = new Date();
+
+    let waktu = sekarang.getHours().toString().padStart(2, "0")
+        + ":" +
+        sekarang.getMinutes().toString().padStart(2, "0");
+
+    let chat = dataChat.find(function(item) {
+        return item.id === chatAktif;
+    });
+
+    chat.pesan.push({
+        isi: isi,
+        pengirim: "admin",
+        waktu: waktu
+    });
+
+    simpanChat();
+    tampilkanPesan();
+    tampilkanListChat();
+
+}
+
+// LOGOUT
+
+function logoutAdmin() {
+
+    let yakin = confirm("Yakin ingin keluar dari portal admin?");
+
+    if (yakin) {
+        window.location.href = "loginwong.html";
+    }
+}
+
+// MENAMPILKAN DAFTAR PERTAMA KALI
+
+tampilkanListChat();
+
+</script>
+
+</body>
+</html>

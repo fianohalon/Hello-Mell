@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terima Kasih | Hello Mell</title>
+    <link rel="stylesheet" href="hayuk.css">
+
+    <style>
+        .thankyou-container {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 25px;
+        }
+
+        .thankyou-box {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .icon-success {
+            width: 75px;
+            height: 75px;
+            background: #f8e8ed;
+            color: #bd718f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 20px;
+        }
+
+        .thankyou-box h1 {
+            color: #5b4149;
+            margin-bottom: 12px;
+        }
+
+        .thankyou-box p {
+            color: #777;
+            line-height: 1.7;
+        }
+
+        .detail-box {
+            background: #fffaf5;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .detail-box p {
+            margin: 8px 0;
+            color: #5b4149;
+        }
+
+        .status {
+            color: #bd718f;
+            font-weight: bold;
+        }
+
+        .thankyou-box button {
+            width: 100%;
+            padding: 14px;
+            background: #d88eaa;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .thankyou-box button:hover {
+            background: #bd718f;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="ikibrandae.html">Home</a>
+
+    <div class="logo">
+        <h2>Hello Mell</h2>
+        <p>PRETTY NAILS, PRETTY MOOD</p>
+    </div>
+
+    <a href="chat-admin.html">Support</a>
+</header>
+
+<main class="thankyou-container">
+
+    <div class="thankyou-box">
+
+        <div class="icon-success">✓</div>
+
+        <h1>Terima Kasih!</h1>
+
+        <p id="pesan">
+            Booking Anda berhasil dikirim.
+            Silakan tunggu konfirmasi dari Admin Hello Mell.
+        </p>
+
+        <div class="detail-box">
+
+            <h3>Detail Reservasi</h3>
+
+            <p>Nama: <b id="nama">-</b></p>
+            <p>Desain: <b id="desain">-</b></p>
+            <p>Tanggal: <b id="tanggal">-</b></p>
+            <p>Jam: <b id="jam">-</b></p>
+            <p>Total: <b id="total">-</b></p>
+            <p>Pembayaran: <b id="pembayaran">-</b></p>
+            <p>Status: <span class="status" id="status">-</span></p>
+
+        </div>
+
+        <p>
+            Terima kasih telah mempercayakan perawatan kuku Anda
+            kepada Hello Mell Nail Studio.
+        </p>
+
+        <br>
+
+        <button onclick="window.location.href='ikibrandae.html'">
+            Kembali ke Beranda
+        </button>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>&copy; 2025 Hello Mell Nail Salon. All rights reserved.</p>
+
+    <div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="chat-admin.html">Salon Support</a>
+    </div>
+</footer>
+
+<script>
+
+    // Mengambil data booking terakhir
+    let booking = JSON.parse(localStorage.getItem("bookingTerakhir"));
+
+    if (booking) {
+
+        document.getElementById("nama").innerText = booking.nama;
+        document.getElementById("desain").innerText = booking.desain;
+        document.getElementById("tanggal").innerText = booking.tanggal;
+        document.getElementById("jam").innerText = booking.jam;
+        document.getElementById("total").innerText =
+            "Rp" + booking.total.toLocaleString("id-ID");
+
+        document.getElementById("pembayaran").innerText = booking.pembayaran;
+
+        if (booking.pembayaran == "Transfer") {
+
+            document.getElementById("status").innerText =
+                "Menunggu Konfirmasi Pembayaran";
+
+            document.getElementById("pesan").innerText =
+                "Konfirmasi pembayaran Anda telah dikirim. Admin akan memeriksa pembayaran terlebih dahulu.";
+
+        } else {
+
+            document.getElementById("status").innerText =
+                "Menunggu Konfirmasi";
+
+            document.getElementById("pesan").innerText =
+                "Booking Anda berhasil dikirim. Silakan tunggu konfirmasi dari Admin Hello Mell.";
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

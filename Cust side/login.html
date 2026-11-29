@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,10 +6,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Hello Mell</title>
     <link rel="stylesheet" href="hayuk.css">
+
+    <style>
+        .portal-link {
+            text-align: center;
+            margin-top: 22px;
+            padding-top: 15px;
+            border-top: 1px solid #f3e6eb;
+            font-size: 11px;
+            color: #a9949c;
+        }
+
+        .portal-link a {
+            color: #bd718f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .portal-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
+
 <body>
 
-<!-- HEADER -->
 <header class="header">
     <a href="ikibrandae.html">Home</a>
 
@@ -17,68 +39,119 @@
         <p>PRETTY NAILS, PRETTY MOOD</p>
     </div>
 
-    <a href="chat-admin.html">Support</a>
+    <a href="cetadmin.html">Support</a>
 </header>
 
-<!-- LOGIN -->
 <main class="login-container">
-
     <div class="login-box">
 
-        <p class="back">Beranda</p>
-
         <h1>Selamat Datang Kembali</h1>
-
-        <form id="formLogin">
+        <form id="formPelanggan">
 
             <label>Email atau Nomor WhatsApp</label>
-            <input type="text" placeholder="Email atau Nomor WhatsApp" required>
+            <input
+                type="text"
+                id="emailPelanggan"
+                placeholder="Email atau Nomor WhatsApp"
+                required
+            >
 
-            <div class="password-label">
-                <label>Kata Sandi</label>
-                <a href="#">Lupa Kata Sandi?</a>
-            </div>
-
-            <input type="password" placeholder="Kata Sandi" required>
+            <label>Kata Sandi</label>
+            <input
+                type="password"
+                id="passwordPelanggan"
+                placeholder="Kata Sandi"
+                required
+            >
 
             <div class="remember">
                 <input type="checkbox" id="remember">
                 <label for="remember">Ingat saya di perangkat ini</label>
             </div>
 
-            <button type="submit">Masuk Sekarang</button>
+            <button type="submit">
+                Masuk sebagai Pelanggan
+            </button>
+
+            <p class="account-link">
+                Belum punya akun?
+                <a href="masuk.html">Daftar Akun Baru</a>
+            </p>
 
         </form>
 
-        <p class="account-link">
-            Belum punya akun?
-            <a href="masuk.html">Daftar Akun Baru</a>
-        </p>
+        <!-- AKSES PORTAL INTERNAL -->
+        <div class="portal-link">
+            Akses khusus Admin & Staff?
+            <a href="../Admin side/loginwong.html">Masuk ke Portal</a>
+        </div>
 
     </div>
-
 </main>
 
-<!-- FOOTER -->
 <footer class="footer">
     <p>&copy; 2025 Hello Mell Nail Salon. All rights reserved.</p>
 
     <div>
         <a href="#">Privacy Policy</a>
         <a href="#">Terms of Service</a>
-        <a href="chat-admin.html">Salon Support</a>
+        <a href="cetadmin.html">Salon Support</a>
     </div>
 </footer>
 
-<!-- JAVASCRIPT -->
 <script>
-    document.getElementById("formLogin").addEventListener("submit", function(event) {
-        event.preventDefault();
+
+// LOGIN CUSTOMER
+document.getElementById("formPelanggan").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let akun = JSON.parse(localStorage.getItem("akunPelanggan")) || [];
+
+    let identitas = document.getElementById("emailPelanggan").value.trim();
+    let password = document.getElementById("passwordPelanggan").value;
+
+    let pelanggan = akun.find(function(data) {
+
+        return (
+            (data.email == identitas || data.whatsapp == identitas) &&
+            data.password == password
+        );
+
+    });
+
+    if (pelanggan) {
 
         localStorage.setItem("statusLogin", "true");
+        localStorage.setItem("role", "pelanggan");
+
+        let profile = {
+            name: pelanggan.nama,
+            email: pelanggan.email,
+            phone: pelanggan.whatsapp,
+            address: "-"
+        };
+
+        localStorage.setItem("profileData", JSON.stringify(profile));
+
+        if (document.getElementById("remember").checked) {
+            localStorage.setItem("ingatLogin", "true");
+        } else {
+            localStorage.removeItem("ingatLogin");
+        }
+
+        alert("Login berhasil!");
 
         window.location.href = "ikibrandae.html";
-    });
+
+    } else {
+
+        alert("Email atau nomor WhatsApp dan password salah!");
+
+    }
+
+});
+
 </script>
 
 </body>

@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reservasi Aktif | Hello Mell</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fffaf5;
+    color: #5b4149;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #fffaf5;
+    border-bottom: 1px solid #f0e3e5;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #d88eaa;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 14px;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: #bd718f;
+}
+
+.register-btn {
+    background: #d88eaa;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.register-btn:hover {
+    background: #bd718f;
+}
+
+/* DASHBOARD */
+.container {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.sidebar h3 {
+    color: #bd718f;
+    margin-bottom: 20px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px;
+    margin-bottom: 7px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #f8e8ed;
+    color: #bd718f;
+}
+
+.logout {
+    color: #c45c5c;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+.page-title {
+    margin-bottom: 25px;
+}
+
+.page-title h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.page-title p {
+    font-size: 14px;
+    color: #88767b;
+    line-height: 1.6;
+}
+
+/* RESERVASI CARD */
+.booking-card {
+    background: white;
+    padding: 22px 25px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.booking-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.booking-top h2 {
+    font-size: 19px;
+    color: #5b4149;
+}
+
+.status {
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #f8e8ed;
+    color: #bd718f;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.booking-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 25px;
+}
+
+.booking-info p {
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.booking-info strong {
+    color: #bd718f;
+}
+
+.total {
+    border-top: 1px solid #f0e3e5;
+    margin-top: 18px;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.total span:last-child {
+    color: #bd718f;
+}
+
+.empty {
+    background: white;
+    border-radius: 10px;
+    padding: 45px 25px;
+    text-align: center;
+    color: #88767b;
+    line-height: 1.8;
+}
+
+.empty h2 {
+    color: #bd718f;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+/* FOOTER */
+.footer {
+    background: #f8e8ed;
+    padding: 45px 8% 20px;
+    margin-top: 40px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+.footer h2,
+.footer h3 {
+    color: #b76e89;
+    margin-bottom: 15px;
+}
+
+.footer h2 {
+    font-size: 23px;
+}
+
+.footer h3 {
+    font-size: 16px;
+}
+
+.footer p,
+.footer a {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer a {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.footer a:hover {
+    color: #d98ca8;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #e5cbd5;
+    margin-top: 30px;
+    padding-top: 20px;
+    color: #876c77;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar,
+    .content {
+        width: 100%;
+    }
+
+    .booking-info {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">Hello <span>Mell.</span></div>
+
+    <nav class="nav-links">
+        <a href="ikibrandae.html">Beranda</a>
+        <a href="ikikatalog.html">Katalog</a>
+        <a href="ikidaftarharga.html">Daftar Harga</a>
+        <a href="profilewong.html">Portofolio Nail Artist</a>
+        <a href="cetadmin.html">Chat Admin</a>
+    </nav>
+
+    <div id="navButtons">
+        <a href="login.html" class="register-btn">Masuk</a>
+    </div>
+
+</header>
+
+<main class="container">
+
+    <aside class="sidebar">
+        <h3>Akun Saya</h3>
+        <a href="profilpengguna.html">Profil</a>
+        <a href="riwayat.html">Riwayat</a>
+        <a href="bookingaktif.html" class="active">Reservasi Aktif</a>
+        <a href="#" class="logout" onclick="logout()">Keluar</a>
+    </aside>
+
+    <section class="content">
+
+        <div class="page-title">
+            <h1>Reservasi Aktif</h1>
+            <p>Informasi reservasi yang sedang berlangsung atau menunggu konfirmasi.</p>
+        </div>
+
+        <div id="daftarBooking"></div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div>
+            <h2>Hello Mell</h2>
+            <p>Hello Mell menyediakan layanan nail art dengan berbagai desain menarik untuk mempercantik kuku dan menunjang penampilanmu.</p>
+        </div>
+
+        <div>
+            <h3>Jam Operasional</h3>
+            <p>Setiap Hari</p>
+            <p>09.00 - 18.00 WIB</p>
+        </div>
+
+        <div>
+            <h3>Alamat</h3>
+            <p>Jalan Garuda 65162 Kedungmonggo East Java</p>
+        </div>
+
+        <div>
+            <h3>Sosial Media</h3>
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">WhatsApp</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Hello Mell. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+<script>
+let statusLogin = localStorage.getItem("statusLogin");
+let navButtons = document.getElementById("navButtons");
+
+if (statusLogin == "true") {
+    navButtons.innerHTML = '<a href="profilpengguna.html" class="register-btn">Profil</a>';
+}
+
+if (statusLogin !== "true") {
+    alert("Silakan login terlebih dahulu.");
+    window.location.href = "login.html";
+}
+
+let profileData = JSON.parse(localStorage.getItem("profileData")) || {};
+let semuaBooking = JSON.parse(localStorage.getItem("bookingHelloMell")) || [];
+
+let bookingAktif = semuaBooking.filter(function(item) {
+    return item.email === profileData.email &&
+    item.status !== "Selesai" &&
+    item.status !== "Dibatalkan";
+});
+
+let daftarBooking = document.getElementById("daftarBooking");
+
+if (bookingAktif.length === 0) {
+
+    daftarBooking.innerHTML = `
+        <div class="empty">
+            <h2>Belum Ada Reservasi</h2>
+            <p>Kamu belum memiliki reservasi aktif.</p>
+            <p>Yuk, pilih desain favoritmu di katalog Hello Mell!</p>
+        </div>
+    `;
+
+} else {
+
+    bookingAktif.forEach(function(item) {
+
+        let tanggalTeks = item.tanggal || "-";
+
+        if (item.tanggal) {
+            let tanggal = new Date(item.tanggal + "T00:00:00");
+
+            tanggalTeks = tanggal.toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+        }
+
+        let tambahanTeks = "Tidak ada";
+
+        if (Array.isArray(item.tambahan) && item.tambahan.length > 0) {
+            tambahanTeks = item.tambahan.join(", ");
+        } else if (typeof item.tambahan === "string" && item.tambahan !== "") {
+            tambahanTeks = item.tambahan;
+        }
+
+        daftarBooking.innerHTML += `
+            <div class="booking-card">
+
+                <div class="booking-top">
+                    <h2>${item.desain || "-"}</h2>
+                    <span class="status">${item.status || "Menunggu Konfirmasi"}</span>
+                </div>
+
+                <div class="booking-info">
+                    <p><strong>Nail Artist:</strong> ${item.nailArtist || "Belum ditentukan"}</p>
+                    <p><strong>Tanggal:</strong> ${tanggalTeks}</p>
+                    <p><strong>Jam:</strong> ${item.jam || "-"}</p>
+                    <p><strong>Lokasi:</strong> ${item.lokasi || "Hello Mell"}</p>
+                    <p><strong>Tambahan:</strong> ${tambahanTeks}</p>
+                    <p><strong>Pembayaran:</strong> ${item.metodePembayaran || "-"}</p>
+                    <p><strong>Status Pembayaran:</strong> ${item.statusPembayaran || "-"}</p>
+                    <p><strong>Catatan:</strong> ${item.catatan || "Tidak ada catatan"}</p>
+                </div>
+
+                <div class="total">
+                    <span>Total Pembayaran</span>
+                    <span>Rp ${Number(item.total || item.harga || 0).toLocaleString("id-ID")}</span>
+                </div>
+
+            </div>
+        `;
+    });
+}
+
+function logout() {
+    localStorage.setItem("statusLogin", "false");
+    localStorage.removeItem("role");
+
+    alert("Anda berhasil keluar.");
+    window.location.href = "ikibrandae.html";
+}
+</script>
+
+</body>
+</html>

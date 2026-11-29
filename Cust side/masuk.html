@@ -9,7 +9,6 @@
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="header">
     <a href="ikibrandae.html">Home</a>
 
@@ -21,7 +20,6 @@
     <a href="chat-admin.html">Support</a>
 </header>
 
-<!-- REGISTRASI -->
 <main class="login-container">
 
     <div class="login-box">
@@ -33,27 +31,29 @@
             kemudahan booking kuku estetik.
         </p>
 
-        <form>
+        <form id="formDaftar">
 
             <label>Nama Lengkap</label>
-            <input type="text" placeholder="Nama Lengkap" required>
+            <input type="text" id="nama" placeholder="Nama Lengkap" required>
 
             <label>Nomor WhatsApp Aktif</label>
-            <input type="tel" placeholder="Nomor WhatsApp" required>
+            <input type="tel" id="whatsapp" placeholder="Nomor WhatsApp" required>
 
             <label>Alamat Email</label>
-            <input type="email" placeholder="nama@email.com" required>
+            <input type="email" id="email" placeholder="nama@email.com" required>
 
             <div class="password-grid">
 
                 <div>
                     <label>Kata Sandi Baru</label>
-                    <input type="password" placeholder="Min. 8 karakter" required>
+                    <input type="password" id="password"
+                           placeholder="Min. 8 karakter" required>
                 </div>
 
                 <div>
                     <label>Konfirmasi Kata Sandi</label>
-                    <input type="password" placeholder="Ulangi kata sandi" required>
+                    <input type="password" id="konfirmasi"
+                           placeholder="Ulangi kata sandi" required>
                 </div>
 
             </div>
@@ -71,7 +71,6 @@
 
 </main>
 
-<!-- FOOTER -->
 <footer class="footer">
     <p>&copy; 2025 Hello Mell Nail Salon. All rights reserved.</p>
 
@@ -81,6 +80,64 @@
         <a href="chat-admin.html">Salon Support</a>
     </div>
 </footer>
+
+<script>
+
+    document.getElementById("formDaftar").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let nama = document.getElementById("nama").value;
+        let whatsapp = document.getElementById("whatsapp").value;
+        let email = document.getElementById("email").value;
+        let password = document.getElementById("password").value;
+        let konfirmasi = document.getElementById("konfirmasi").value;
+
+        // Mengecek panjang password
+        if (password.length < 8) {
+            alert("Kata sandi minimal 8 karakter!");
+            return;
+        }
+
+        // Mengecek kesamaan password
+        if (password != konfirmasi) {
+            alert("Konfirmasi kata sandi tidak cocok!");
+            return;
+        }
+
+        // Mengambil data akun
+        let akun = JSON.parse(localStorage.getItem("akunPelanggan")) || [];
+
+        // Mengecek email yang sudah terdaftar
+        let emailAda = akun.find(function(data) {
+            return data.email == email;
+        });
+
+        if (emailAda) {
+            alert("Email sudah terdaftar!");
+            return;
+        }
+
+        // Menyimpan akun baru
+        let akunBaru = {
+            nama: nama,
+            whatsapp: whatsapp,
+            email: email,
+            password: password
+        };
+
+        akun.push(akunBaru);
+
+        localStorage.setItem("akunPelanggan", JSON.stringify(akun));
+
+        alert("Pendaftaran berhasil! Silakan login.");
+
+        // Menuju halaman login
+        window.location.href = "login.html";
+
+    });
+
+</script>
 
 </body>
 </html>

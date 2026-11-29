@@ -24,13 +24,14 @@ a {
     color: inherit;
 }
 
+/* NAVBAR */
 .navbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     padding: 20px 8%;
     background: #fffaf5;
-    border-bottom: 1px solid #f0e3e5;
+    border-bottom: 1px solid #eadde0;
 }
 
 .logo {
@@ -62,130 +63,398 @@ a {
     border-radius: 5px;
 }
 
-.register-btn:hover {
-    background: #bd718f;
+/* JUDUL */
+.header {
+    padding: 45px 8% 30px;
 }
 
-.container {
-    width: 90%;
-    max-width: 800px;
-    margin: 50px auto;
+.header p {
+    color: #bd718f;
+    font-size: 13px;
+    margin-bottom: 12px;
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 10px;
+.header h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
 }
 
-.deskripsi {
-    text-align: center;
-    color: #967780;
-    margin-bottom: 35px;
+.header small {
+    color: #88767b;
+}
+
+/* BOOKING */
+.booking-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    padding: 0 8% 60px;
+    align-items: start;
 }
 
 .card {
     background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-    margin-bottom: 25px;
-}
-
-h2 {
-    font-size: 20px;
+    border: 1px solid #eadde0;
+    padding: 22px;
     margin-bottom: 20px;
-    color: #bd718f;
 }
 
-label {
+.card h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.note {
+    color: #88767b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
     display: block;
+    font-size: 13px;
+    font-weight: bold;
     margin-bottom: 8px;
-    font-size: 14px;
 }
 
-input, select {
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+select {
     width: 100%;
     padding: 12px;
-    border: 1px solid #ead8df;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    font-family: Arial;
-    background: white;
+    border: 1px solid #eadde0;
+    background: #fffaf5;
     color: #5b4149;
 }
 
-input:focus, select:focus {
+input:focus,
+select:focus {
     outline: 1px solid #d88eaa;
 }
 
+/* DESAIN */
 .design-box {
-    background: #fff5f8;
-    padding: 20px;
-    border-radius: 10px;
-    margin-bottom: 20px;
+    background: #f8e9ef;
+    padding: 18px;
 }
 
-.design-box p {
+.design-box strong {
+    display: block;
     margin-bottom: 10px;
 }
 
-.harga {
+.design-box span {
     color: #bd718f;
     font-weight: bold;
-    font-size: 18px;
 }
 
-.payment {
-    border: 1px solid #ead8df;
+/* TAMBAHAN */
+.addon {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #eadde0;
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+.addon input {
+    width: 16px;
+    height: 16px;
+    accent-color: #bd718f;
+}
+
+.addon label {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.addon span {
+    color: #bd718f;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.duration {
+    background: #f8e9ef;
     padding: 15px;
-    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.duration strong {
+    color: #bd718f;
+}
+
+/* KALENDER */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 15px;
+}
+
+.calendar-header button {
+    background: #f8e9ef;
+    color: #bd718f;
+    border: none;
+    padding: 8px 13px;
     cursor: pointer;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+    text-align: center;
+}
+
+.calendar div {
+    font-size: 12px;
+    padding: 10px 0;
+}
+
+.calendar button {
+    border: none;
+    background: #f8e9ef;
+    color: #5b4149;
+    height: 38px;
+    cursor: pointer;
+}
+
+.calendar button.selected {
+    background: #bd718f;
+    color: white;
+}
+
+.calendar button:disabled {
+    background: #eee9e9;
+    color: #bdb5b5;
+    cursor: not-allowed;
+}
+
+/* JAM */
+.time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.time-grid button {
+    padding: 12px 5px;
+    border: 1px solid #eadde0;
+    background: white;
+    color: #5b4149;
+    cursor: pointer;
+}
+
+.time-grid button.selected {
+    background: #bd718f;
+    color: white;
+}
+
+.time-grid button:disabled {
+    background: #eee9e9;
+    color: #bdb5b5;
+    cursor: not-allowed;
+}
+
+/* PEMBAYARAN */
+.payment {
+    border: 1px solid #eadde0;
+    padding: 14px;
+    margin-bottom: 10px;
+    font-size: 13px;
 }
 
 .payment input {
-    width: auto;
-    margin: 0 10px 0 0;
+    accent-color: #bd718f;
+    margin-right: 8px;
 }
 
-.payment label {
-    display: inline;
-    cursor: pointer;
+/* RINGKASAN */
+.summary {
+    position: sticky;
+    top: 20px;
 }
 
-.payment:has(input:checked) {
-    border: 2px solid #d88eaa;
-    background: #fff5f8;
+.summary h2 {
+    font-size: 21px;
 }
 
-button {
+.summary h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #bd718f;
+}
+
+.summary-section {
+    border-bottom: 1px solid #eadde0;
+    padding: 18px 0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.summary-row span:last-child {
+    text-align: right;
+}
+
+.total {
+    background: #f8e9ef;
+    padding: 18px;
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total strong {
+    color: #bd718f;
+    font-size: 20px;
+}
+
+.summary-note {
+    color: #88767b;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.confirm-btn {
     width: 100%;
-    padding: 15px;
+    padding: 14px;
+    margin-top: 18px;
     border: none;
     background: #d88eaa;
     color: white;
-    border-radius: 8px;
-    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
 }
 
-button:hover {
+.confirm-btn:hover {
     background: #bd718f;
 }
 
-footer {
+/* FOOTER */
+.footer {
+    background: #f8e8ed;
+    color: #59434b;
+    padding: 50px 8% 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+.footer h2,
+.footer h3 {
+    color: #b76e89;
+    margin-bottom: 15px;
+}
+
+.footer h2 {
+    font-size: 24px;
+}
+
+.footer h3 {
+    font-size: 17px;
+}
+
+.footer p,
+.footer a {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.footer a {
+    display: block;
+}
+
+.footer-bottom {
+    border-top: 1px solid #e5cbd5;
     text-align: center;
-    padding: 25px;
-    color: #967780;
-    border-top: 1px solid #f0e3e5;
-    margin-top: 50px;
+    margin-top: 35px;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #876c77;
+}
+
+/* HP */
+@media (max-width: 900px) {
+    .booking-container {
+        grid-template-columns: 1fr;
+    }
+
+    .summary {
+        position: static;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .header {
+        padding: 35px 6% 25px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .booking-container {
+        padding: 0 6% 50px;
+    }
+
+    .time-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer {
+        padding: 40px 6% 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAVBAR -->
 <header class="navbar">
+
     <div class="logo">Hello <span>Mell.</span></div>
 
     <nav class="nav-links">
@@ -197,100 +466,314 @@ footer {
     </nav>
 
     <div id="navButtons"></div>
+
 </header>
 
-<div class="container">
+<!-- JUDUL -->
+<section class="header">
+    <p>ONLINE STUDIO BOOKING</p>
+    <h1>Reservasi Jadwal Hello Mell</h1>
+    <small>Pilih tanggal dan waktu reservasi yang kamu inginkan.</small>
+</section>
 
-    <h1>Booking Online</h1>
-    <p class="deskripsi">
-        Isi data booking kamu dan nikmati nail art pilihanmu!
-    </p>
+<!-- FORM BOOKING -->
+<form id="formBooking">
 
-    <form id="formBooking">
+<div class="booking-container">
 
-        <div class="card">
-            <h2>Detail Nail Art</h2>
+<div>
 
-            <div class="design-box">
-                <p>Desain: <strong id="namaDesain">-</strong></p>
-                <p class="harga" id="hargaDesain">Rp0</p>
-            </div>
-        </div>
+    <!-- DATA PELANGGAN -->
+    <div class="card">
 
-        <div class="card">
-            <h2>Data Pelanggan</h2>
+        <h2>Informasi Pelanggan</h2>
+        <p class="note">Lengkapi data diri untuk melakukan reservasi.</p>
 
+        <div class="form-group">
             <label>Nama Lengkap</label>
             <input type="text" id="nama" required>
+        </div>
 
-            <label>Email</label>
-            <input type="email" id="email" required>
-
+        <div class="form-group">
             <label>Nomor WhatsApp</label>
             <input type="tel" id="whatsapp" required>
         </div>
 
-        <div class="card">
-            <h2>Jadwal Reservasi</h2>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" required>
+        </div>
 
-            <label>Tanggal Reservasi</label>
-            <input type="date" id="tanggal" required>
+    </div>
 
-            <label>Jam Reservasi</label>
-            <select id="jam" required>
-                <option value="">Pilih Jam</option>
-                <option>09.00 WIB</option>
-                <option>10.00 WIB</option>
-                <option>11.00 WIB</option>
-                <option>13.00 WIB</option>
-                <option>14.00 WIB</option>
-                <option>15.00 WIB</option>
-                <option>16.00 WIB</option>
-            </select>
+    <!-- DESAIN -->
+    <div class="card">
 
-            <label>Lokasi Reservasi</label>
-            <select id="lokasi" required>
-                <option value="">Pilih Lokasi</option>
-                <option value="Studio Hello Mell">Studio Hello Mell</option>
+        <h2>1. Layanan Utama</h2>
+        <p class="note">Desain dipilih otomatis dari katalog.</p>
+
+        <div class="design-box">
+            <strong id="namaDesain">Desain belum dipilih</strong>
+            <span id="hargaDesain">Rp0</span>
+        </div>
+
+    </div>
+
+    <!-- NAIL ARTIST -->
+    <div class="card">
+
+        <h2>2. Pilih Nail Artist</h2>
+        <p class="note">Pilih nail artist yang ingin mengerjakan desainmu.</p>
+
+        <div class="form-group">
+            <label for="nailArtist">Nail Artist</label>
+
+            <select id="nailArtist" required>
+                <option value="">-- Pilih Nail Artist --</option>
+                <option value="Siti Aurelia">Siti Aurelia</option>
+                <option value="Karin">Karin</option>
+                <option value="Adellia">Adellia</option>
             </select>
         </div>
 
-        <div class="card">
-            <h2>Metode Pembayaran</h2>
+    </div>
 
-            <div class="payment">
-                <input type="radio" name="pembayaran" value="Bayar di Tempat" id="cash" required>
-                <label for="cash">Bayar di Tempat</label>
-            </div>
+    <!-- ADD-ONS -->
+    <div class="card">
 
-            <div class="payment">
-                <input type="radio" name="pembayaran" value="Transfer" id="transfer">
-                <label for="transfer">Transfer Bank</label>
-            </div>
+        <h2>3. Layanan Tambahan</h2>
+        <p class="note">Pilih tambahan layanan jika diperlukan.</p>
+
+        <div class="addon">
+            <input type="checkbox" class="tambahan" value="20000" data-durasi="15" data-nama="Russian Dry Manicure">
+            <label>Russian Dry Manicure</label>
+            <span>+Rp20.000</span>
         </div>
 
-        <button type="submit">Konfirmasi Booking</button>
+        <div class="addon">
+            <input type="checkbox" class="tambahan" value="45000" data-durasi="30" data-nama="Soft Gel Extension">
+            <label>Soft Gel Extension</label>
+            <span>+Rp45.000</span>
+        </div>
 
-    </form>
+        <div class="addon">
+            <input type="checkbox" class="tambahan" value="15000" data-durasi="20" data-nama="Removal Kutek Gel Lama">
+            <label>Removal Kutek Gel Lama</label>
+            <span>+Rp15.000</span>
+        </div>
+
+        <div class="duration">
+            <span>Total Durasi</span>
+            <strong id="durasiTotal">90 menit</strong>
+        </div>
+
+    </div>
+
+    <!-- TANGGAL -->
+    <div class="card">
+
+        <h2>4. Tanggal Kedatangan</h2>
+        <p class="note">Pilih tanggal reservasi.</p>
+
+        <div class="calendar-header">
+            <button type="button" id="prev">&lt;</button>
+            <strong id="bulanTahun"></strong>
+            <button type="button" id="next">&gt;</button>
+        </div>
+
+        <div class="calendar" id="calendar"></div>
+
+    </div>
+
+    <!-- JAM -->
+    <div class="card">
+
+        <h2>5. Jam Kedatangan</h2>
+        <p class="note" id="tanggalInfo">Pilih tanggal terlebih dahulu.</p>
+
+        <div class="time-grid" id="jamGrid">
+            <p class="note">Belum ada tanggal dipilih.</p>
+        </div>
+
+    </div>
+
+    <!-- PEMBAYARAN -->
+    <div class="card">
+
+        <h2>6. Metode Pembayaran</h2>
+
+        <div class="payment">
+            <label>
+                <input type="radio" name="pembayaran" value="Bayar di Tempat" required>
+                Bayar di Tempat
+            </label>
+        </div>
+
+        <div class="payment">
+            <label>
+                <input type="radio" name="pembayaran" value="Transfer">
+                Transfer Bank
+            </label>
+        </div>
+
+    </div>
+
 </div>
 
-<footer>
-    <p>© 2026 Hello Mell Nail Art Studio</p>
+<!-- RINGKASAN -->
+<div>
+
+    <div class="card summary">
+
+        <p class="note">RINGKASAN PEMESANAN</p>
+        <h2>Detail Reservasi</h2>
+
+        <div class="summary-section">
+
+            <h3>Nail Artist</h3>
+
+            <div class="summary-row">
+                <span id="ringkasanArtist">Belum dipilih</span>
+            </div>
+
+            <h3>Layanan Utama</h3>
+
+            <div class="summary-row">
+                <span id="ringkasanDesain">Belum dipilih</span>
+                <span id="ringkasanHarga">Rp0</span>
+            </div>
+
+            <h3>Add-ons</h3>
+
+            <div id="ringkasanTambahan">
+                <p class="note">Belum ada tambahan.</p>
+            </div>
+
+        </div>
+
+        <div class="summary-section">
+
+            <h3>Jadwal</h3>
+
+            <div class="summary-row">
+                <span>Tanggal</span>
+                <span id="ringkasanTanggal">Belum dipilih</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Jam</span>
+                <span id="ringkasanJam">Belum dipilih</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Durasi</span>
+                <span id="ringkasanDurasi">90 menit</span>
+            </div>
+
+        </div>
+
+        <div class="summary-section">
+
+            <h3>Pembayaran</h3>
+
+            <div class="summary-row">
+                <span id="ringkasanPembayaran">Belum dipilih</span>
+            </div>
+
+        </div>
+
+        <div class="total">
+            <span>Total Harga</span>
+            <strong id="totalHarga">Rp0</strong>
+        </div>
+
+        <p class="summary-note">
+            Reservasi akan menunggu konfirmasi dari admin Hello Mell.
+        </p>
+
+        <button type="submit" class="confirm-btn">
+            Konfirmasi Reservasi
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+</form>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div>
+            <h2>Hello Mell</h2>
+            <p>
+                Hello Mell menyediakan layanan nail art dengan berbagai
+                desain menarik untuk mempercantik kuku dan menunjang penampilanmu.
+            </p>
+        </div>
+
+        <div>
+            <h3>Jam Operasional</h3>
+            <p>Setiap Hari</p>
+            <p>09.00 - 18.00 WIB</p>
+        </div>
+
+        <div>
+            <h3>Alamat</h3>
+            <p>Jalan Garuda 65162 Kedungmonggo East Java</p>
+        </div>
+
+        <div>
+            <h3>Sosial Media</h3>
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">WhatsApp</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Hello Mell. All Rights Reserved.
+    </div>
+
 </footer>
 
 <script>
-// Navbar login
+
+/* CEK LOGIN */
 let statusLogin = localStorage.getItem("statusLogin");
+let role = localStorage.getItem("role");
 let navButtons = document.getElementById("navButtons");
 
-if (statusLogin == "true") {
-    navButtons.innerHTML = '<a href="profilpengguna.html" class="register-btn">Profil</a>';
+if (statusLogin == "true" && role == "pelanggan") {
+
+    navButtons.innerHTML =
+        '<a href="profilpengguna.html" class="register-btn">Profil</a>';
+
 } else {
-    navButtons.innerHTML = '<a href="login.html" class="register-btn">Masuk</a>';
+
+    alert("Silakan login terlebih dahulu!");
+    window.location.href = "login.html";
+
 }
 
-// Data desain
+/* DATA PELANGGAN */
+let profile = JSON.parse(localStorage.getItem("profileData"));
+
+if (profile) {
+
+    document.getElementById("nama").value = profile.name || "";
+    document.getElementById("email").value = profile.email || "";
+    document.getElementById("whatsapp").value = profile.phone || "";
+
+}
+
+/* DATA DESAIN */
 let desain = {
+
     "milky-nude": ["Milky Nude", 50000],
     "pink-blossom": ["Pink Blossom", 65000],
     "french-chic": ["French Tip", 75000],
@@ -303,75 +786,377 @@ let desain = {
     "red-velvet": ["Red Velvet", 100000],
     "daisy-garden": ["Daisy Garden", 85000],
     "chrome-silver": ["Chrome Silver", 110000]
+
 };
 
-// Ambil desain dari URL
+/* MENGAMBIL DESAIN DARI URL */
 let params = new URLSearchParams(window.location.search);
 let pilihan = params.get("design");
 
-if (desain[pilihan]) {
-    document.getElementById("namaDesain").textContent = desain[pilihan][0];
+let namaDesain = desain[pilihan] ? desain[pilihan][0] : "-";
+let hargaDesain = desain[pilihan] ? desain[pilihan][1] : 0;
 
-    document.getElementById("hargaDesain").textContent =
-        "Rp" + desain[pilihan][1].toLocaleString("id-ID");
-} else {
-    document.getElementById("namaDesain").textContent = "Desain tidak ditemukan";
+document.getElementById("namaDesain").textContent = namaDesain;
+
+document.getElementById("hargaDesain").textContent =
+    "Rp" + hargaDesain.toLocaleString("id-ID");
+
+document.getElementById("ringkasanDesain").textContent = namaDesain;
+
+document.getElementById("ringkasanHarga").textContent =
+    "Rp" + hargaDesain.toLocaleString("id-ID");
+
+/* PILIH NAIL ARTIST */
+let nailArtist = document.getElementById("nailArtist");
+
+nailArtist.onchange = function() {
+
+    document.getElementById("ringkasanArtist").textContent =
+        nailArtist.value || "Belum dipilih";
+
+};
+
+/* HITUNG TOTAL */
+function hitungTotal() {
+
+    let total = hargaDesain;
+    let durasi = 90;
+    let tambahan = [];
+
+    document.querySelectorAll(".tambahan:checked").forEach(function(item) {
+
+        total += Number(item.value);
+        durasi += Number(item.dataset.durasi);
+
+        tambahan.push({
+            nama: item.dataset.nama,
+            harga: Number(item.value)
+        });
+
+    });
+
+    document.getElementById("durasiTotal").textContent =
+        durasi + " menit";
+
+    document.getElementById("ringkasanDurasi").textContent =
+        durasi + " menit";
+
+    document.getElementById("totalHarga").textContent =
+        "Rp" + total.toLocaleString("id-ID");
+
+    let daftar = document.getElementById("ringkasanTambahan");
+    daftar.innerHTML = "";
+
+    if (tambahan.length == 0) {
+
+        daftar.innerHTML =
+            '<p class="note">Belum ada tambahan.</p>';
+
+    }
+
+    tambahan.forEach(function(item) {
+
+        daftar.innerHTML += `
+            <div class="summary-row">
+                <span>${item.nama}</span>
+                <span>Rp${item.harga.toLocaleString("id-ID")}</span>
+            </div>
+        `;
+
+    });
+
+    return {
+        total: total,
+        durasi: durasi,
+        tambahan: tambahan
+    };
+
 }
 
-// Batas tanggal booking
-let tanggalInput = document.getElementById("tanggal");
-let hariIni = new Date();
+/* PERUBAHAN ADD-ONS */
+document.querySelectorAll(".tambahan").forEach(function(item) {
 
-let tahun = hariIni.getFullYear();
-let bulan = String(hariIni.getMonth() + 1).padStart(2, "0");
-let hari = String(hariIni.getDate()).padStart(2, "0");
+    item.addEventListener("change", function() {
 
-tanggalInput.min = tahun + "-" + bulan + "-" + hari;
+        hitungTotal();
+        tampilkanJam();
 
-// Simpan booking
-document.getElementById("formBooking").addEventListener("submit", function(event) {
+    });
+
+});
+
+/* KALENDER */
+let sekarang = new Date();
+let bulan = sekarang.getMonth();
+let tahun = sekarang.getFullYear();
+let tanggalDipilih = "";
+let jamDipilih = "";
+
+let namaBulan = [
+    "Januari", "Februari", "Maret", "April",
+    "Mei", "Juni", "Juli", "Agustus",
+    "September", "Oktober", "November", "Desember"
+];
+
+function tampilkanKalender() {
+
+    let kalender = document.getElementById("calendar");
+
+    kalender.innerHTML = `
+        <div>Min</div><div>Sen</div><div>Sel</div>
+        <div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+    `;
+
+    document.getElementById("bulanTahun").textContent =
+        namaBulan[bulan] + " " + tahun;
+
+    let awal = new Date(tahun, bulan, 1).getDay();
+    let jumlahHari = new Date(tahun, bulan + 1, 0).getDate();
+
+    for (let i = 0; i < awal; i++) {
+        kalender.innerHTML += "<div></div>";
+    }
+
+    for (let i = 1; i <= jumlahHari; i++) {
+
+        let tanggal = tahun + "-" +
+            String(bulan + 1).padStart(2, "0") + "-" +
+            String(i).padStart(2, "0");
+
+        let tombol = document.createElement("button");
+        tombol.type = "button";
+        tombol.textContent = i;
+
+        let tanggalCek = new Date(tahun, bulan, i);
+        let hariIni = new Date();
+
+        hariIni.setHours(0, 0, 0, 0);
+
+        if (tanggalCek < hariIni) {
+            tombol.disabled = true;
+        }
+
+        if (tanggal == tanggalDipilih) {
+            tombol.classList.add("selected");
+        }
+
+        tombol.onclick = function() {
+
+            tanggalDipilih = tanggal;
+            jamDipilih = "";
+
+            document.getElementById("ringkasanTanggal").textContent =
+                i + " " + namaBulan[bulan] + " " + tahun;
+
+            document.getElementById("ringkasanJam").textContent =
+                "Belum dipilih";
+
+            document.getElementById("tanggalInfo").textContent =
+                "Tanggal dipilih: " + i + " " +
+                namaBulan[bulan] + " " + tahun;
+
+            tampilkanKalender();
+            tampilkanJam();
+
+        };
+
+        kalender.appendChild(tombol);
+
+    }
+
+}
+
+/* TOMBOL BULAN */
+document.getElementById("prev").onclick = function() {
+
+    bulan--;
+
+    if (bulan < 0) {
+        bulan = 11;
+        tahun--;
+    }
+
+    if (new Date(tahun, bulan, 1) <
+        new Date(sekarang.getFullYear(), sekarang.getMonth(), 1)) {
+
+        bulan = sekarang.getMonth();
+        tahun = sekarang.getFullYear();
+
+    }
+
+    tampilkanKalender();
+
+};
+
+document.getElementById("next").onclick = function() {
+
+    bulan++;
+
+    if (bulan > 11) {
+        bulan = 0;
+        tahun++;
+    }
+
+    tampilkanKalender();
+
+};
+
+/* PILIH JAM */
+let daftarJam = [
+    "09.00 WIB", "10.00 WIB", "11.00 WIB",
+    "13.00 WIB", "14.00 WIB", "15.00 WIB",
+    "16.00 WIB", "17.00 WIB"
+];
+
+function tampilkanJam() {
+
+    let jamGrid = document.getElementById("jamGrid");
+    jamGrid.innerHTML = "";
+
+    daftarJam.forEach(function(jam) {
+
+        let tombol = document.createElement("button");
+        tombol.type = "button";
+        tombol.textContent = jam;
+
+        let jamMulai = Number(jam.substring(0, 2)) * 60;
+        let hasil = hitungTotal();
+
+        if (jamMulai + hasil.durasi > 18 * 60) {
+            tombol.disabled = true;
+        }
+
+        if (jam == jamDipilih) {
+            tombol.classList.add("selected");
+        }
+
+        tombol.onclick = function() {
+
+            jamDipilih = jam;
+
+            document.getElementById("ringkasanJam").textContent =
+                jam;
+
+            tampilkanJam();
+
+        };
+
+        jamGrid.appendChild(tombol);
+
+    });
+
+}
+
+/* METODE PEMBAYARAN */
+document.querySelectorAll('input[name="pembayaran"]').forEach(function(item) {
+
+    item.onchange = function() {
+
+        document.getElementById("ringkasanPembayaran").textContent =
+            item.value;
+
+    };
+
+});
+
+/* SIMPAN BOOKING */
+document.getElementById("formBooking").onsubmit = function(event) {
+
     event.preventDefault();
 
-    if (!desain[pilihan]) {
-        alert("Desain nail art tidak ditemukan!");
+    if (localStorage.getItem("statusLogin") != "true" ||
+        localStorage.getItem("role") != "pelanggan") {
+
+        alert("Silakan login sebagai pelanggan terlebih dahulu!");
+        window.location.href = "login.html";
         return;
+
     }
 
-    let metode = document.querySelector('input[name="pembayaran"]:checked');
+    if (!desain[pilihan]) {
+
+        alert("Desain tidak ditemukan. Silakan kembali ke katalog.");
+        return;
+
+    }
+
+    if (!nailArtist.value) {
+
+        alert("Silakan pilih Nail Artist terlebih dahulu.");
+        return;
+
+    }
+
+    if (!tanggalDipilih || !jamDipilih) {
+
+        alert("Silakan pilih tanggal dan jam reservasi.");
+        return;
+
+    }
+
+    let metode = document.querySelector(
+        'input[name="pembayaran"]:checked'
+    );
 
     if (!metode) {
-        alert("Pilih metode pembayaran!");
+
+        alert("Silakan pilih metode pembayaran.");
         return;
+
     }
 
+    let hasil = hitungTotal();
+
     let booking = {
-        id: "HM-" + Date.now(),
+
         nama: document.getElementById("nama").value,
-        email: document.getElementById("email").value,
         whatsapp: document.getElementById("whatsapp").value,
-        desain: desain[pilihan][0],
-        harga: desain[pilihan][1],
-        tanggal: document.getElementById("tanggal").value,
-        jam: document.getElementById("jam").value,
-        lokasi: document.getElementById("lokasi").value,
+        email: document.getElementById("email").value,
+        nailArtist: nailArtist.value,
+        desain: namaDesain,
+        harga: hargaDesain,
+        tambahan: hasil.tambahan,
+        total: hasil.total,
+        durasi: hasil.durasi,
+        tanggal: tanggalDipilih,
+        jam: jamDipilih,
         pembayaran: metode.value,
         status: "Menunggu Konfirmasi",
         statusPembayaran: "Belum Dibayar"
+
     };
 
-    let daftarBooking = JSON.parse(localStorage.getItem("bookingHelloMell")) || [];
+    let daftarBooking =
+        JSON.parse(localStorage.getItem("bookingHelloMell")) || [];
 
     daftarBooking.push(booking);
 
-    localStorage.setItem("bookingHelloMell", JSON.stringify(daftarBooking));
+    localStorage.setItem(
+        "bookingHelloMell",
+        JSON.stringify(daftarBooking)
+    );
+
+    localStorage.setItem(
+        "bookingTerakhir",
+        JSON.stringify(booking)
+    );
 
     if (metode.value == "Bayar di Tempat") {
-        alert("Booking berhasil disimpan!");
+
         window.location.href = "terimakasih.html";
+
     } else {
+
         window.location.href = "bayartransfer.html";
+
     }
-});
+
+};
+
+/* JALANKAN KALENDER */
+tampilkanKalender();
+hitungTotal();
+
 </script>
 
 </body>

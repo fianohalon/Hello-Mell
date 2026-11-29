@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelola Katalog | Hello Mell Admin</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff8fa;
+    color: #5b4149;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 220px;
+    background: #fdeef3;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #d88eaa;
+}
+
+.menu a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    color: #5b4149;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #d88eaa;
+    color: white;
+}
+
+.admin-profile {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.admin-profile h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.admin-profile p {
+    font-size: 12px;
+    color: #927d85;
+    margin-bottom: 15px;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: white;
+    color: #5b4149;
+    cursor: pointer;
+}
+
+.main {
+    flex: 1;
+    padding: 25px 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #927d85;
+}
+
+.studio-status {
+    background: #fde8ef;
+    color: #a95f7c;
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+.judul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 15px;
+}
+
+.judul h1 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.judul p {
+    color: #927d85;
+    font-size: 13px;
+}
+
+.tombol {
+    padding: 11px 17px;
+    border: none;
+    background: #d88eaa;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.tombol:hover {
+    background: #bd718f;
+}
+
+.ringkasan {
+    display: flex;
+    gap: 35px;
+    padding: 17px 0;
+    margin-bottom: 25px;
+    border-top: 1px solid #eee2e4;
+    border-bottom: 1px solid #eee2e4;
+}
+
+.ringkasan p {
+    color: #927d85;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.ringkasan h3 {
+    font-size: 21px;
+}
+
+.form-katalog {
+    display: none;
+    background: white;
+    padding: 22px;
+    margin-bottom: 25px;
+    border: 1px solid #eee2e4;
+}
+
+.form-katalog h3 {
+    margin-bottom: 18px;
+    font-size: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #e8dadd;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #5b4149;
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #d88eaa;
+}
+
+.form-tombol {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.batal {
+    background: #eee5e7;
+    color: #5b4149;
+}
+
+.kontrol {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.pencarian input {
+    width: 240px;
+    padding: 11px;
+    border: 1px solid #e8dadd;
+    outline: none;
+}
+
+.filter {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.filter button {
+    padding: 9px 13px;
+    border: 1px solid #e8dadd;
+    background: white;
+    color: #5b4149;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.filter button.active,
+.filter button:hover {
+    background: #d88eaa;
+    color: white;
+    border-color: #d88eaa;
+}
+
+.daftar-katalog {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.katalog {
+    background: white;
+    border: 1px solid #eee2e4;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.foto-katalog {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #f8e8ed;
+}
+
+.foto-katalog img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.info h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.info p {
+    font-size: 12px;
+    color: #927d85;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.harga {
+    font-weight: bold;
+    color: #bd718f;
+    font-size: 14px;
+    margin-top: auto;
+    padding-top: 5px;
+}
+
+.kategori {
+    display: inline-block;
+    width: fit-content;
+    background: #fdeef3;
+    color: #a95f7c;
+    padding: 5px 9px;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.aksi {
+    display: flex;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.aksi button {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.edit {
+    background: #f7e6ec;
+    color: #a95f7c;
+}
+
+.hapus {
+    background: #f2eeee;
+    color: #8b5555;
+}
+
+.kosong {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 10px;
+    color: #927d85;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">Hello <span>Mell.</span></div>
+
+        <nav class="menu">
+            <a href="dasbor.html">Dashboard</a>
+            <a href="kelolareservasi.html">Reservasi</a>
+            <a href="kelolakatalog.html" class="active">Kelola Katalog</a>
+            <a href="kelolaharga.html">Kelola Harga</a>
+            <a href="cet.html">Live Chat</a>
+            <a href="kelolastaff.html">Kelola Staff</a>
+        </nav>
+
+        <div class="admin-profile">
+            <h4>Mellisa Putri</h4>
+            <p>Super Admin</p>
+            <button class="logout-btn" onclick="logoutAdmin()">Keluar Portal</button>
+        </div>
+
+    </aside>
+
+    <!-- KONTEN -->
+    <main class="main">
+
+        <div class="topbar">
+            <div class="breadcrumb">Dashboard / Kelola Katalog</div>
+            <div class="studio-status">● Status Studio: Buka • 10.00 - 20.00 WIB</div>
+        </div>
+
+        <div class="judul">
+            <div>
+                <h1>Kelola Katalog</h1>
+                <p>Atur desain nail art yang tersedia di Hello Mell.</p>
+            </div>
+
+            <button class="tombol" onclick="bukaForm()">+ Tambah Desain</button>
+        </div>
+
+        <!-- RINGKASAN -->
+        <div class="ringkasan">
+            <div>
+                <p>Total Desain</p>
+                <h3 id="jumlahDesain">12</h3>
+            </div>
+
+            <div>
+                <p>Kategori</p>
+                <h3>4</h3>
+            </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="form-katalog" id="formKatalog">
+
+            <h3 id="judulForm">Tambah Desain Baru</h3>
+
+            <form id="dataForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Nama Desain</label>
+                        <input type="text" id="nama" placeholder="Contoh: Pink Blossom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Harga Desain</label>
+                        <input type="number" id="harga" placeholder="Contoh: 65000" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="kategori" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="Simple">Simple</option>
+                            <option value="Elegant">Elegant</option>
+                            <option value="Cute">Cute</option>
+                            <option value="Bold">Bold</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Lokasi Gambar</label>
+                        <input type="text" id="foto" placeholder="gambar.jpg" required>
+                    </div>
+
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Deskripsi</label>
+                        <textarea id="deskripsi" placeholder="Tuliskan deskripsi desain..." required></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-tombol">
+                    <button type="submit" class="tombol" id="simpanBtn">Simpan Desain</button>
+                    <button type="button" class="tombol batal" onclick="tutupForm()">Batal</button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- PENCARIAN DAN FILTER -->
+        <div class="kontrol">
+
+            <div class="pencarian">
+                <input type="text" id="cari" placeholder="Cari nama desain..." oninput="tampilkanKatalog()">
+            </div>
+
+            <div class="filter">
+                <button class="active" onclick="filterKategori('Semua', this)">Semua</button>
+                <button onclick="filterKategori('Simple', this)">Simple</button>
+                <button onclick="filterKategori('Elegant', this)">Elegant</button>
+                <button onclick="filterKategori('Cute', this)">Cute</button>
+                <button onclick="filterKategori('Bold', this)">Bold</button>
+            </div>
+
+        </div>
+
+        <!-- DAFTAR KATALOG -->
+        <div class="daftar-katalog" id="daftarKatalog"></div>
+
+    </main>
+
+</div>
+
+<script>
+
+// DATA DESAIN AWAL
+let dataAwal = [
+    {
+        nama: "Milky Nude",
+        kategori: "Simple",
+        harga: 50000,
+        foto: "gambar pjbl/milky nude.jpg",
+        deskripsi: "Natural nude dengan tampilan minimalis dan lembut."
+    },
+    {
+        nama: "Pink Blossom",
+        kategori: "Cute",
+        harga: 65000,
+        foto: "gambar pjbl/pink blossom.jpg",
+        deskripsi: "Desain pink dengan sentuhan bunga yang manis."
+    },
+    {
+        nama: "French Tip",
+        kategori: "Elegant",
+        harga: 75000,
+        foto: "gambar pjbl/french tip.jpg",
+        deskripsi: "French manicure dengan sentuhan modern."
+    },
+    {
+        nama: "Sweet Ribbon",
+        kategori: "Cute",
+        harga: 80000,
+        foto: "gambar pjbl/sweet ribbon.jpg",
+        deskripsi: "Detail pita dengan nuansa cute dan manis."
+    },
+    {
+        nama: "Midnight Glam",
+        kategori: "Bold",
+        harga: 90000,
+        foto: "gambar pjbl/mignight glam.jpg",
+        deskripsi: "Desain gelap dengan detail dekorasi elegan."
+    },
+    {
+        nama: "Pearl Elegance",
+        kategori: "Elegant",
+        harga: 100000,
+        foto: "gambar pjbl/pearl glam.jpg",
+        deskripsi: "Desain dengan sentuhan dekorasi pearl."
+    },
+    {
+        nama: "Chrome",
+        kategori: "Bold",
+        harga: 85000,
+        foto: "gambar pjbl/chrome.jpg",
+        deskripsi: "Desain metallic yang memberikan kesan trendy."
+    },
+    {
+        nama: "Cat Eye",
+        kategori: "Elegant",
+        harga: 90000,
+        foto: "gambar pjbl/cateye.jpg",
+        deskripsi: "Efek kilau yang memberikan kesan elegan."
+    },
+    {
+        nama: "3D",
+        kategori: "Elegant",
+        harga: 95000,
+        foto: "gambar pjbl/tridi.jpg",
+        deskripsi: "Desain timbul yang memberikan kesan realistis."
+    },
+    {
+        nama: "Ombre",
+        kategori: "Bold",
+        harga: 100000,
+        foto: "gambar pjbl/ombre.jpg",
+        deskripsi: "Perpaduan warna yang bertransisi secara perlahan."
+    },
+    {
+        nama: "Polkadot",
+        kategori: "Cute",
+        harga: 85000,
+        foto: "gambar pjbl/polkaaa.jpg",
+        deskripsi: "Hiasan pola polkadot dengan warna cerah."
+    },
+    {
+        nama: "Leopard",
+        kategori: "Bold",
+        harga: 110000,
+        foto: "gambar pjbl/leoo.jpg",
+        deskripsi: "Desain kuku dengan pola kulit leopard yang eksentrik."
+    }
+];
+
+// MENGAMBIL DATA LAMA
+let dataKatalog = JSON.parse(localStorage.getItem("katalogHelloMell")) || dataAwal;
+
+// MEMPERBAIKI PATH DATA LAMA
+dataKatalog.forEach(function(item) {
+    if (item.foto) {
+        item.foto = item.foto.replace(/^image\//, "");
+    }
+});
+
+let kategoriAktif = "Semua";
+let indexEdit = -1;
+
+// MENYIMPAN DATA
+function simpanData() {
+    localStorage.setItem("katalogHelloMell", JSON.stringify(dataKatalog));
+}
+
+// MENAMPILKAN KATALOG
+function tampilkanKatalog() {
+
+    let daftar = document.getElementById("daftarKatalog");
+    let kataKunci = document.getElementById("cari").value.toLowerCase();
+
+    daftar.innerHTML = "";
+
+    let hasil = dataKatalog.filter(function(item) {
+
+        let cocokNama = item.nama.toLowerCase().includes(kataKunci);
+        let cocokKategori = kategoriAktif === "Semua" || item.kategori === kategoriAktif;
+
+        return cocokNama && cocokKategori;
+
+    });
+
+    document.getElementById("jumlahDesain").innerText = dataKatalog.length;
+
+    if (hasil.length === 0) {
+        daftar.innerHTML = '<div class="kosong">Desain tidak ditemukan.</div>';
+        return;
+    }
+
+    hasil.forEach(function(item) {
+
+        let indexAsli = dataKatalog.indexOf(item);
+
+        daftar.innerHTML += `
+            <div class="katalog">
+
+                <div class="foto-katalog">
+                    <img src="${item.foto}" alt="${item.nama}">
+                </div>
+
+                <div class="info">
+
+                    <span class="kategori">${item.kategori}</span>
+
+                    <h3>${item.nama}</h3>
+
+                    <p>${item.deskripsi}</p>
+
+                    <div class="harga">
+                        Rp${Number(item.harga).toLocaleString("id-ID")}
+                    </div>
+
+                    <div class="aksi">
+                        <button class="edit" onclick="editDesain(${indexAsli})">Edit</button>
+                        <button class="hapus" onclick="hapusDesain(${indexAsli})">Hapus</button>
+                    </div>
+
+                </div>
+
+            </div>
+        `;
+
+    });
+
+}
+
+// MEMBUKA FORM
+function bukaForm() {
+
+    indexEdit = -1;
+
+    document.getElementById("dataForm").reset();
+    document.getElementById("judulForm").innerText = "Tambah Desain Baru";
+    document.getElementById("simpanBtn").innerText = "Simpan Desain";
+
+    document.getElementById("formKatalog").style.display = "block";
+
+    document.getElementById("formKatalog").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// MENUTUP FORM
+function tutupForm() {
+
+    document.getElementById("formKatalog").style.display = "none";
+    document.getElementById("dataForm").reset();
+
+    indexEdit = -1;
+
+}
+
+// MENYIMPAN FORM
+document.getElementById("dataForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let desainBaru = {
+        nama: document.getElementById("nama").value,
+        harga: Number(document.getElementById("harga").value),
+        kategori: document.getElementById("kategori").value,
+        foto: document.getElementById("foto").value.trim().replace(/^image\//, ""),
+        deskripsi: document.getElementById("deskripsi").value
+    };
+
+    if (indexEdit === -1) {
+
+        dataKatalog.push(desainBaru);
+        alert("Desain berhasil ditambahkan!");
+
+    } else {
+
+        dataKatalog[indexEdit] = desainBaru;
+        alert("Desain berhasil diperbarui!");
+
+    }
+
+    simpanData();
+    tampilkanKatalog();
+    tutupForm();
+
+});
+
+// EDIT DESAIN
+function editDesain(index) {
+
+    let item = dataKatalog[index];
+
+    indexEdit = index;
+
+    document.getElementById("nama").value = item.nama;
+    document.getElementById("harga").value = item.harga;
+    document.getElementById("kategori").value = item.kategori;
+    document.getElementById("foto").value = item.foto;
+    document.getElementById("deskripsi").value = item.deskripsi;
+
+    document.getElementById("judulForm").innerText = "Edit Desain";
+    document.getElementById("simpanBtn").innerText = "Simpan Perubahan";
+
+    document.getElementById("formKatalog").style.display = "block";
+
+    document.getElementById("formKatalog").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// HAPUS DESAIN
+function hapusDesain(index) {
+
+    let yakin = confirm("Apakah kamu yakin ingin menghapus desain ini?");
+
+    if (yakin) {
+
+        dataKatalog.splice(index, 1);
+
+        simpanData();
+        tampilkanKatalog();
+
+        alert("Desain berhasil dihapus!");
+
+    }
+
+}
+
+// FILTER KATEGORI
+function filterKategori(kategori, tombol) {
+
+    kategoriAktif = kategori;
+
+    let semuaTombol = document.querySelectorAll(".filter button");
+
+    semuaTombol.forEach(function(item) {
+        item.classList.remove("active");
+    });
+
+    tombol.classList.add("active");
+
+    tampilkanKatalog();
+
+}
+
+// LOGOUT ADMIN
+function logoutAdmin() {
+
+    let yakin = confirm("Apakah kamu yakin ingin keluar dari portal admin?");
+
+    if (yakin) {
+        window.location.href = "loginwong.html";
+    }
+
+}
+
+// MENAMPILKAN DATA SAAT HALAMAN DIBUKA
+tampilkanKatalog();
+
+</script>
+
+</body>
+</html>

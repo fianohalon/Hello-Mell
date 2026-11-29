@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Transfer | Hello Mell</title>
+    <link rel="stylesheet" href="hayuk.css">
+
+    <style>
+        .transfer-container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .transfer-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .transfer-box h1 {
+            text-align: center;
+            color: #5b4149;
+            margin-bottom: 10px;
+        }
+
+        .deskripsi {
+            text-align: center;
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+        .total-box {
+            background: #f8e8ed;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .total-box h2 {
+            color: #bd718f;
+            margin-top: 8px;
+        }
+
+        .rekening {
+            border: 1px solid #ead5dc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .rekening p {
+            margin: 8px 0;
+            color: #5b4149;
+        }
+
+        .qr-box {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .qr-box img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin-top: 12px;
+        }
+
+        .transfer-box button {
+            width: 100%;
+            padding: 14px;
+            background: #d88eaa;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .transfer-box button:hover {
+            background: #bd718f;
+        }
+
+        .catatan {
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="ikibrandae.html">Home</a>
+
+    <div class="logo">
+        <h2>Hello Mell</h2>
+        <p>PRETTY NAILS, PRETTY MOOD</p>
+    </div>
+
+    <a href="cetadmin.html">Support</a>
+</header>
+
+<main class="transfer-container">
+
+    <div class="transfer-box">
+
+        <h1>Pembayaran Transfer</h1>
+
+        <p class="deskripsi">
+            Silakan lakukan pembayaran sesuai total pesanan Anda.
+        </p>
+
+        <div class="total-box">
+            <p>Total Pembayaran</p>
+            <h2 id="total">Rp0</h2>
+        </div>
+
+        <div class="rekening">
+            <h3>Transfer Bank</h3>
+
+            <p>Bank: BCA</p>
+            <p>Nomor Rekening: <b>1234567890</b></p>
+            <p>Atas Nama: Hello Mell Nail Studio</p>
+        </div>
+
+        <div class="qr-box">
+            <h3>Atau Scan QR Pembayaran</h3>
+
+            <img src="gambar pjbl/qr.jpg"
+                 alt="QR Pembayaran"
+                 onerror="this.style.display='none'">
+        </div>
+
+        <button onclick="sudahBayar()">
+            Saya Sudah Bayar
+        </button>
+
+        <p class="catatan">
+            Pembayaran akan diperiksa oleh Admin.
+        </p>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>&copy; 2025 Hello Mell Nail Salon. All rights reserved.</p>
+
+    <div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="cetadmin.html">Salon Support</a>
+    </div>
+</footer>
+
+<script>
+
+    // Mengambil data booking
+    let booking = JSON.parse(localStorage.getItem("bookingTerakhir"));
+
+    // Menampilkan total pembayaran
+    if (booking) {
+        document.getElementById("total").innerText =
+            "Rp" + booking.total.toLocaleString("id-ID");
+    }
+
+    // Konfirmasi pembayaran
+    function sudahBayar() {
+
+        if (!booking) {
+            alert("Data booking tidak ditemukan!");
+            return;
+        }
+
+        booking.statusPembayaran = "Menunggu Konfirmasi";
+
+        localStorage.setItem("bookingTerakhir", JSON.stringify(booking));
+
+        let daftarBooking = JSON.parse(localStorage.getItem("bookingHelloMell")) || [];
+
+        let index = daftarBooking.findIndex(function(data) {
+            return data.id == booking.id;
+        });
+
+        if (index != -1) {
+            daftarBooking[index].statusPembayaran = "Menunggu Konfirmasi";
+            localStorage.setItem("bookingHelloMell", JSON.stringify(daftarBooking));
+        }
+
+        alert("Konfirmasi pembayaran berhasil dikirim. Silakan tunggu pemeriksaan Admin.");
+
+        window.location.href = "terimakasih.html";
+    }
+
+</script>
+
+</body>
+</html>

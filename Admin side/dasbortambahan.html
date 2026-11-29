@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riwayat Reservasi | Hello Mell</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff8fa;
+    color: #5b4149;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    background: #fdeef3;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #d88eaa;
+}
+
+.menu a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    color: #5b4149;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #d88eaa;
+    color: white;
+}
+
+.admin-profile {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.admin-profile h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.admin-profile p {
+    font-size: 12px;
+    color: #927d85;
+    margin-bottom: 15px;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: white;
+    color: #5b4149;
+    cursor: pointer;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 25px 30px;
+    min-width: 0;
+}
+
+/* HEADER */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #927d85;
+}
+
+.studio-status {
+    background: #fde8ef;
+    color: #a95f7c;
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+/* JUDUL */
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-label {
+    font-size: 11px;
+    color: #bd718f;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.page-title {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.page-description {
+    color: #927d85;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* RINGKASAN */
+.summary {
+    display: flex;
+    gap: 45px;
+    margin: 30px 0;
+}
+
+.summary-item small {
+    display: block;
+    color: #88767b;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.summary-item strong {
+    font-size: 20px;
+}
+
+/* DAFTAR RIWAYAT */
+.history-card {
+    background: white;
+    padding: 22px;
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.history-heading h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.history-heading p {
+    font-size: 12px;
+    color: #88767b;
+}
+
+/* PENCARIAN */
+.search-box {
+    width: 260px;
+    padding: 10px 14px;
+    border: 1px solid #eadde0;
+    outline: none;
+    font-size: 12px;
+    color: #5b4149;
+}
+
+.search-box:focus {
+    border-color: #d88eaa;
+}
+
+/* TABEL */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    background: #fff0f4;
+    padding: 13px 10px;
+    font-size: 10px;
+    text-align: left;
+}
+
+td {
+    padding: 17px 10px;
+    font-size: 12px;
+    border-bottom: 1px solid #f5eeee;
+    line-height: 1.6;
+}
+
+td small {
+    color: #88767b;
+}
+
+/* STATUS */
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #eee9f5;
+    color: #80658f;
+    font-size: 10px;
+}
+
+/* TOMBOL */
+.back-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 10px 16px;
+    background: #f8e8ed;
+    color: #bd718f;
+    font-size: 12px;
+}
+
+.back-button:hover {
+    background: #d88eaa;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">Hello <span>Mell.</span></div>
+
+        <nav class="menu">
+            <a href="dasbor.html" class="active">Dashboard</a>
+            <a href="kelolareservasi.html">Reservasi</a>
+            <a href="kelolakatalog.html">Kelola Katalog</a>
+            <a href="kelolaharga.html">Kelola Harga</a>
+            <a href="cet.html">Live Chat</a>
+            <a href="kelolastaff.html">Kelola Staff</a>
+        </nav>
+
+        <div class="admin-profile">
+            <h4>Mellisa Putri</h4>
+            <p>Super Admin</p>
+            <button class="logout-btn" onclick="keluar()">
+                Keluar Portal
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="topbar">
+            <div class="breadcrumb">
+                Hello Mell / Admin Portal / Riwayat Reservasi
+            </div>
+
+            <div class="studio-status">
+                ● Status Studio: Buka • 10.00 - 20.00 WIB
+            </div>
+        </div>
+
+        <!-- JUDUL -->
+        <section class="page-heading">
+
+            <p class="page-label">DATA RESERVASI</p>
+
+            <h1 class="page-title">Riwayat Reservasi</h1>
+
+            <p class="page-description">
+                Semua reservasi pelanggan yang sudah selesai dikerjakan.
+            </p>
+
+        </section>
+
+        <!-- RINGKASAN -->
+        <section class="summary">
+
+            <div class="summary-item">
+                <small>Total Reservasi Selesai</small>
+                <strong id="jumlahSelesai">0</strong>
+            </div>
+
+            <div class="summary-item">
+                <small>Total Pendapatan</small>
+                <strong id="totalPendapatan">Rp0</strong>
+            </div>
+
+        </section>
+
+        <!-- DAFTAR RIWAYAT -->
+        <section class="history-card">
+
+            <div class="history-heading">
+
+                <div>
+                    <h3>Daftar Reservasi</h3>
+                    <p>Riwayat seluruh layanan yang telah selesai.</p>
+                </div>
+
+                <input
+                    type="text"
+                    class="search-box"
+                    id="cariReservasi"
+                    placeholder="Cari nama atau desain..."
+                    oninput="tampilkanRiwayat()"
+                >
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>PELANGGAN</th>
+                            <th>DESAIN</th>
+                            <th>TANGGAL & JAM</th>
+                            <th>TOTAL</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="daftarRiwayat"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <a href="dasbor.html" class="back-button">
+            ← Kembali ke Dashboard
+        </a>
+
+    </main>
+
+</div>
+
+<script>
+
+// AMBIL DATA BOOKING
+let daftarBooking = JSON.parse(localStorage.getItem("bookingHelloMell")) || [];
+
+// AMBIL ANGKA HARGA
+function ambilAngka(harga) {
+
+    return Number(String(harga || 0).replace(/[^0-9]/g, "")) || 0;
+
+}
+
+// FORMAT RUPIAH
+function formatRupiah(angka) {
+
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(angka || 0);
+
+}
+
+// FORMAT TANGGAL
+function formatTanggal(tanggal) {
+
+    if (!tanggal) {
+        return "-";
+    }
+
+    let bagian = tanggal.split("-");
+
+    if (bagian.length != 3) {
+        return tanggal;
+    }
+
+    let bulan = [
+        "Januari", "Februari", "Maret", "April",
+        "Mei", "Juni", "Juli", "Agustus",
+        "September", "Oktober", "November", "Desember"
+    ];
+
+    return bagian[2] + " " + bulan[Number(bagian[1]) - 1] + " " + bagian[0];
+
+}
+
+// AMBIL RESERVASI SELESAI
+function ambilReservasiSelesai() {
+
+    return daftarBooking.filter(function(item) {
+        return item.status == "Selesai";
+    });
+
+}
+
+// TAMPILKAN RIWAYAT
+function tampilkanRiwayat() {
+
+    let tabel = document.getElementById("daftarRiwayat");
+
+    let cari = document.getElementById("cariReservasi").value.toLowerCase();
+
+    let reservasiSelesai = ambilReservasiSelesai();
+
+    reservasiSelesai.reverse();
+
+    let hasilCari = reservasiSelesai.filter(function(item) {
+
+        return String(item.nama || "").toLowerCase().includes(cari) ||
+               String(item.desain || "").toLowerCase().includes(cari);
+
+    });
+
+    tabel.innerHTML = "";
+
+    if (hasilCari.length == 0) {
+
+        tabel.innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align:center; padding:30px;">
+                    Data reservasi tidak ditemukan.
+                </td>
+            </tr>
+        `;
+
+    }
+
+    hasilCari.forEach(function(item) {
+
+        let baris = document.createElement("tr");
+
+        baris.innerHTML = `
+            <td>${item.id || "-"}</td>
+            <td>${item.nama || "-"}</td>
+            <td>${item.desain || "-"}</td>
+            <td>
+                ${formatTanggal(item.tanggal)}<br>
+                <small>${item.jam || "-"}</small>
+            </td>
+            <td>${formatRupiah(ambilAngka(item.total))}</td>
+            <td>
+                <span class="status">Selesai</span>
+            </td>
+        `;
+
+        tabel.appendChild(baris);
+
+    });
+
+}
+
+// HITUNG RINGKASAN
+function hitungRingkasan() {
+
+    let reservasiSelesai = ambilReservasiSelesai();
+
+    let totalPendapatan = 0;
+
+    reservasiSelesai.forEach(function(item) {
+        totalPendapatan += ambilAngka(item.total);
+    });
+
+    document.getElementById("jumlahSelesai").textContent =
+        reservasiSelesai.length + " Reservasi";
+
+    document.getElementById("totalPendapatan").textContent =
+        formatRupiah(totalPendapatan);
+
+}
+
+// KELUAR PORTAL
+function keluar() {
+
+    let yakin = confirm("Apakah kamu ingin keluar dari portal admin?");
+
+    if (yakin) {
+        window.location.href = "loginwong.html";
+    }
+
+}
+
+// JALANKAN HALAMAN
+hitungRingkasan();
+tampilkanRiwayat();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Staff | Hello Mell</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fff8fa;
+            color: #5b4149;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background: #fdeef3;
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .logo span {
+            color: #d88eaa;
+        }
+
+        .role {
+            font-size: 12px;
+            color: #927d85;
+            margin-bottom: 35px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            color: #5b4149;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #d88eaa;
+            color: white;
+        }
+
+        .staff-profile {
+            margin-top: auto;
+            padding-top: 30px;
+        }
+
+        .staff-profile h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .staff-profile p {
+            font-size: 12px;
+            color: #927d85;
+            margin-bottom: 15px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: white;
+            color: #5b4149;
+            cursor: pointer;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .topbar p {
+            font-size: 13px;
+            color: #927d85;
+            margin-top: 6px;
+        }
+
+        .status {
+            background: #fde8ef;
+            color: #a95f7c;
+            padding: 9px 13px;
+            font-size: 12px;
+        }
+
+        /* Ringkasan */
+        .ringkasan {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .ringkasan-item {
+            background: white;
+            padding: 20px;
+        }
+
+        .ringkasan-item p {
+            font-size: 13px;
+            color: #927d85;
+            margin-bottom: 12px;
+        }
+
+        .ringkasan-item h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .ringkasan-item small {
+            font-size: 12px;
+            color: #927d85;
+        }
+
+        /* Konten */
+        .konten {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+        }
+
+        .bagian {
+            background: white;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .bagian h3 {
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .jadwal {
+            padding: 15px 0;
+            border-bottom: 1px solid #f3e5ea;
+        }
+
+        .jadwal:last-child {
+            border-bottom: none;
+        }
+
+        .jadwal h4 {
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .jadwal p {
+            font-size: 13px;
+            color: #927d85;
+            margin-bottom: 5px;
+        }
+
+        .label {
+            display: inline-block;
+            background: #fdeef3;
+            color: #a95f7c;
+            padding: 6px 10px;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        /* Riwayat */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 8px;
+            font-size: 12px;
+            border-bottom: 1px solid #f3e5ea;
+        }
+
+        th {
+            color: #927d85;
+            font-weight: normal;
+        }
+
+        td {
+            color: #5b4149;
+        }
+
+        .komisi {
+            color: #a95f7c;
+            font-weight: bold;
+        }
+
+        .status-selesai {
+            color: #6e9279;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">Hello <span>Mell.</span></div>
+        <div class="role">Staff / Nail Artist</div>
+
+        <nav class="menu">
+            <a href="profil.html">Profil Saya</a>
+            <a href="dasbur.html" class="active">Dashboard</a>
+            <a href="jadwal.html">Jadwal Saya</a>
+        </nav>
+
+        <div class="staff-profile">
+            <h4 id="namaSidebar">Siti Aurelia</h4>
+            <p>Nail Artist</p>
+            <button class="logout-btn" onclick="logoutStaff()">Keluar</button>
+        </div>
+
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h2>Dashboard Staff</h2>
+                <p id="sapaan">Halo, Siti! Semoga harimu menyenangkan </p>
+            </div>
+
+            <div class="status">
+                ● Aktif Melayani
+            </div>
+        </div>
+
+        <!-- Ringkasan -->
+        <div class="ringkasan">
+
+            <div class="ringkasan-item">
+                <p>Pekerjaan Selesai</p>
+                <h2 id="totalSelesai">0</h2>
+                <small>Total pengerjaan</small>
+            </div>
+
+            <div class="ringkasan-item">
+                <p>Jadwal Mendatang</p>
+                <h2 id="totalJadwal">0</h2>
+                <small>Reservasi ditugaskan</small>
+            </div>
+
+            <div class="ringkasan-item">
+                <p>Total Komisi</p>
+                <h2 id="totalKomisi">Rp0</h2>
+                <small>Komisi seluruh pekerjaan</small>
+            </div>
+
+            <div class="ringkasan-item">
+                <p>Belum Dibayar</p>
+                <h2 id="komisiPending">Rp0</h2>
+                <small>Komisi belum dibayarkan</small>
+            </div>
+
+        </div>
+
+        <!-- Konten -->
+        <div class="konten">
+
+            <div>
+
+                <!-- Jadwal Terdekat -->
+                <section class="bagian">
+                    <h3>Jadwal Terdekat</h3>
+
+                    <div id="jadwalTerdekat">
+                        <p style="font-size:13px;color:#927d85;">
+                            Belum ada jadwal.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Riwayat -->
+                <section class="bagian">
+                    <h3>Riwayat Pekerjaan Terbaru</h3>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pelanggan</th>
+                                <th>Desain</th>
+                                <th>Komisi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="riwayat">
+                            <tr>
+                                <td colspan="3" style="color:#927d85;">
+                                    Belum ada riwayat pekerjaan.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+            </div>
+
+            <!-- Komisi -->
+            <div>
+
+                <section class="bagian">
+                    <h3>Ringkasan Komisi</h3>
+
+                    <div class="jadwal">
+                        <p>Total Komisi</p>
+                        <h2 id="komisiRingkasan">Rp0</h2>
+                    </div>
+
+                    <div class="jadwal">
+                        <p>Sudah Dibayar</p>
+                        <h2 id="komisiDibayar">Rp0</h2>
+                    </div>
+
+                    <div class="jadwal">
+                        <p>Belum Dibayar</p>
+                        <h2 id="komisiBelum">Rp0</h2>
+                    </div>
+
+                    <p style="font-size:12px;color:#927d85;margin-top:15px;">
+                        Komisi dihitung dari pekerjaan yang telah selesai.
+                    </p>
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+    // Data contoh
+    let dataJadwal = [
+        {
+            nama: "Amanda Kusuma",
+            desain: "Korean Blush Gel",
+            tanggal: "29 November 2026",
+            jam: "10.00 WIB",
+            status: "Menunggu"
+        },
+        {
+            nama: "Jessica Valensia",
+            desain: "Peach Blossom Aura",
+            tanggal: "29 November 2026",
+            jam: "13.00 WIB",
+            status: "Menunggu"
+        },
+        {
+            nama: "Clara Stephanie",
+            desain: "French Tip Ombre",
+            tanggal: "30 November 2026",
+            jam: "11.00 WIB",
+            status: "Menunggu"
+        }
+    ];
+
+    let dataRiwayat = [
+        {
+            nama: "Rina Maheswari",
+            desain: "Cat Eye Velvet",
+            komisi: 35000,
+            statusBayar: "Belum dibayar"
+        },
+        {
+            nama: "Nadya Putri",
+            desain: "Pastel Floral",
+            komisi: 45000,
+            statusBayar: "Belum dibayar"
+        },
+        {
+            nama: "Siti Aisyah",
+            desain: "Japanese 3D Jelly",
+            komisi: 55000,
+            statusBayar: "Sudah dibayar"
+        },
+        {
+            nama: "Dewi Lestari",
+            desain: "Nude Syrup Extension",
+            komisi: 60000,
+            statusBayar: "Sudah dibayar"
+        }
+    ];
+
+    // Format Rupiah
+    function formatRupiah(angka) {
+        return "Rp" + angka.toLocaleString("id-ID");
+    }
+
+    // Menampilkan jadwal
+    function tampilJadwal() {
+
+        let tempat = document.getElementById("jadwalTerdekat");
+
+        tempat.innerHTML = "";
+
+        dataJadwal.forEach(function(item) {
+
+            tempat.innerHTML += `
+                <div class="jadwal">
+                    <h4>${item.nama}</h4>
+                    <p>${item.desain}</p>
+                    <p>${item.tanggal} • ${item.jam}</p>
+                    <span class="label">${item.status}</span>
+                </div>
+            `;
+
+        });
+
+        document.getElementById("totalJadwal").innerText =
+            dataJadwal.length;
+
+    }
+
+    // Menampilkan riwayat
+    function tampilRiwayat() {
+
+        let tempat = document.getElementById("riwayat");
+
+        tempat.innerHTML = "";
+
+        dataRiwayat.forEach(function(item) {
+
+            tempat.innerHTML += `
+                <tr>
+                    <td>${item.nama}</td>
+                    <td>${item.desain}</td>
+                    <td class="komisi">${formatRupiah(item.komisi)}</td>
+                </tr>
+            `;
+
+        });
+
+        document.getElementById("totalSelesai").innerText =
+            dataRiwayat.length;
+
+    }
+
+    // Menghitung komisi
+    function hitungKomisi() {
+
+        let total = 0;
+        let sudah = 0;
+        let belum = 0;
+
+        dataRiwayat.forEach(function(item) {
+
+            total += item.komisi;
+
+            if (item.statusBayar == "Sudah dibayar") {
+                sudah += item.komisi;
+            } else {
+                belum += item.komisi;
+            }
+
+        });
+
+        document.getElementById("totalKomisi").innerText =
+            formatRupiah(total);
+
+        document.getElementById("komisiRingkasan").innerText =
+            formatRupiah(total);
+
+        document.getElementById("komisiDibayar").innerText =
+            formatRupiah(sudah);
+
+        document.getElementById("komisiPending").innerText =
+            formatRupiah(belum);
+
+        document.getElementById("komisiBelum").innerText =
+            formatRupiah(belum);
+
+    }
+
+    // Menampilkan data
+    tampilJadwal();
+    tampilRiwayat();
+    hitungKomisi();
+
+    // Keluar
+  function logoutStaff() {
+    if (confirm("Yakin ingin keluar dari akun?")) {
+        localStorage.removeItem("loginStaffHelloMell");
+        localStorage.removeItem("staffLoginHelloMell");
+        window.location.href = "../Admin side/loginwong.html";
+    }
+}
+</script>
+
+</body>
+</html>

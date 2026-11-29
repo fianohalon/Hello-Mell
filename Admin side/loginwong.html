@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Internal | Hello Mell</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fffaf5;
+    color: #5b4149;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: #fffaf5;
+    border-bottom: 1px solid #f2dce5;
+}
+
+.header a {
+    color: #5b4149;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.logo {
+    text-align: center;
+}
+
+.logo h2 {
+    color: #b96f8b;
+    font-size: 20px;
+}
+
+.logo p {
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* FORM PORTAL */
+.login-container {
+    flex: 1;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 460px;
+    background: white;
+    padding: 35px;
+    box-shadow: 0 10px 25px rgba(91, 65, 73, 0.08);
+}
+
+.login-box h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #8c536a;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+form label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #eee;
+    border-radius: 25px;
+    margin-bottom: 20px;
+    outline: none;
+    color: #5b4149;
+}
+
+form input:focus {
+    border-color: #d88eaa;
+}
+
+/* PASSWORD */
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 80px;
+}
+
+.show-password {
+    position: absolute;
+    right: 15px;
+    top: 0;
+    width: auto;
+    padding: 13px 0;
+    background: none;
+    color: #8c536a;
+    font-size: 12px;
+}
+
+/* BUTTON */
+form button {
+    width: 100%;
+    padding: 15px;
+    background: #d88eaa;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+form button:hover {
+    background: #bd718f;
+}
+
+/* ERROR */
+.error-message {
+    display: none;
+    background: #fff0f2;
+    color: #b65353;
+    padding: 11px;
+    font-size: 12px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* BACK LINK */
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #8c536a;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8e8ed;
+    padding: 20px 5%;
+    font-size: 12px;
+    color: #876c77;
+    gap: 15px;
+}
+
+.footer div {
+    display: flex;
+    gap: 20px;
+}
+
+.footer a {
+    color: #876c77;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer div {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .login-box {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+    <a href="../Customer side/ikibrandae.html">Home</a>
+
+    <div class="logo">
+        <h2>Hello Mell</h2>
+        <p>PRETTY NAILS, PRETTY MOOD</p>
+    </div>
+
+    <a href="../Customer side/cetadmin.html">Support</a>
+
+</header>
+
+<!-- FORM LOGIN -->
+<main class="login-container">
+
+    <div class="login-box">
+
+        <h1>Selamat Datang!</h1>
+
+        <p class="subtitle">Internal Management Portal</p>
+
+        <p class="description">
+            Silakan masuk menggunakan akun Admin atau Staff yang telah terdaftar.
+        </p>
+
+        <div class="error-message" id="pesanError">
+            Username atau password tidak sesuai.
+        </div>
+
+        <form onsubmit="loginPortal(event)">
+
+            <label>Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Masukkan username"
+                required
+                autocomplete="username"
+            >
+
+            <label>Password</label>
+
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Masukkan password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                <button
+                    type="button"
+                    class="show-password"
+                    onclick="lihatPassword()"
+                    id="tombolPassword"
+                >
+                    Lihat
+                </button>
+            </div>
+
+            <button type="submit">
+                Masuk ke Portal
+            </button>
+
+        </form>
+
+        <a href="../Cust side/login.html" class="back-link">
+            Kembali ke Login Customer
+        </a>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <p>&copy; 2025 Hello Mell Nail Salon. All rights reserved.</p>
+
+    <div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="../Cust side/cetadmin.html">Salon Support</a>
+    </div>
+
+</footer>
+
+<script>
+
+// AKUN ADMIN DEMO
+const akunAdmin = {
+    username: "admin",
+    password: "admin123"
+};
+
+// LIHAT PASSWORD
+function lihatPassword() {
+
+    let password = document.getElementById("password");
+    let tombol = document.getElementById("tombolPassword");
+
+    if (password.type === "password") {
+        password.type = "text";
+        tombol.innerText = "Sembunyikan";
+    } else {
+        password.type = "password";
+        tombol.innerText = "Lihat";
+    }
+
+}
+
+// LOGIN PORTAL
+function loginPortal(event) {
+
+    event.preventDefault();
+
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value;
+
+    let pesanError = document.getElementById("pesanError");
+
+    pesanError.style.display = "none";
+
+    // LOGIN ADMIN
+    if (
+        username === akunAdmin.username &&
+        password === akunAdmin.password
+    ) {
+
+        localStorage.setItem("loginAdminHelloMell", "true");
+
+        window.location.href = "dasbor.html";
+        return;
+
+    }
+
+    // LOGIN STAFF
+    let daftarStaff = JSON.parse(
+        localStorage.getItem("staffHelloMell")
+    ) || [];
+
+    let staff = daftarStaff.find(function(data) {
+
+        return (
+            data.username === username &&
+            data.password === password &&
+            data.aktif !== false
+        );
+
+    });
+
+    if (staff) {
+
+        localStorage.setItem("loginStaffHelloMell", "true");
+        localStorage.setItem("staffLoginHelloMell", staff.username);
+
+        window.location.href = "../Staff side/profil.html";
+        return;
+
+    }
+
+    // LOGIN GAGAL
+    pesanError.style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>

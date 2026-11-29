@@ -77,6 +77,7 @@ a {
     border: none;
     font-size: 24px;
     cursor: pointer;
+    color: #5b4149;
 }
 
 /* DETAIL */
@@ -217,65 +218,58 @@ a {
 /* FOOTER */
 .footer {
     background: #f8e8ed;
-    color: #59434b;
-    padding: 50px 8% 20px;
+    margin-top: 40px;
+    padding: 45px 8% 20px;
 }
 
 .footer-container {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
     gap: 30px;
-    max-width: 1200px;
-    margin: auto;
 }
 
-.footer-section h2,
-.footer-section h3 {
+.footer h2,
+.footer h3 {
     color: #b76e89;
     margin-bottom: 15px;
 }
 
-.footer-section h2 {
-    font-size: 24px;
+.footer h2 {
+    font-size: 23px;
 }
 
-.footer-section h3 {
-    font-size: 17px;
+.footer h3 {
+    font-size: 16px;
 }
 
-.footer-section p {
+.footer p,
+.footer a {
     font-size: 14px;
     line-height: 1.8;
-    margin-bottom: 8px;
 }
 
-.footer-section a {
+.footer a {
     display: block;
-    color: #59434b;
-    font-size: 14px;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
-.footer-section a:hover {
+.footer a:hover {
     color: #b76e89;
 }
 
 .footer-bottom {
     border-top: 1px solid #e5cbd5;
     text-align: center;
-    margin-top: 35px;
+    margin-top: 30px;
     padding-top: 20px;
-}
-
-.footer-bottom p {
-    font-size: 13px;
     color: #876c77;
+    font-size: 13px;
 }
 
 /* TABLET */
 @media (max-width: 900px) {
     .navbar {
-        padding: 20px 6%;
+        padding: 20px 5%;
     }
 
     .nav-links {
@@ -310,7 +304,8 @@ a {
         display: none;
         width: 100%;
         flex-direction: column;
-        padding: 20px 0;
+        padding-top: 20px;
+        gap: 20px;
     }
 
     .nav-links.show {
@@ -318,7 +313,13 @@ a {
     }
 
     .nav-buttons {
-        margin-top: 15px;
+        margin-left: auto;
+        margin-right: 15px;
+    }
+
+    .register-btn {
+        padding: 8px 15px;
+        font-size: 13px;
     }
 
     .detail-container {
@@ -359,9 +360,7 @@ a {
 <!-- NAVBAR -->
 <header class="navbar">
 
-    <div class="logo">
-        Hello <span>Mell.</span>
-    </div>
+    <div class="logo">Hello <span>Mell.</span></div>
 
     <nav class="nav-links" id="navLinks">
         <a href="ikibrandae.html">Beranda</a>
@@ -374,6 +373,8 @@ a {
     <div class="nav-buttons" id="navButtons">
         <a href="login.html" class="register-btn">Masuk</a>
     </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
 
 </header>
 
@@ -388,7 +389,6 @@ a {
 
     <div class="detail-content">
 
-        <!-- GALERI FOTO -->
         <div class="product-gallery">
 
             <img
@@ -402,7 +402,6 @@ a {
 
         </div>
 
-        <!-- INFORMASI DESAIN -->
         <div class="detail-info">
 
             <p class="detail-subtitle">HELLO MELL COLLECTION</p>
@@ -448,7 +447,7 @@ a {
 
     <div class="footer-container">
 
-        <div class="footer-section">
+        <div>
             <h2>Hello Mell</h2>
             <p>
                 Hello Mell menyediakan layanan nail art dengan berbagai
@@ -457,18 +456,18 @@ a {
             </p>
         </div>
 
-        <div class="footer-section">
+        <div>
             <h3>Jam Operasional</h3>
             <p>Setiap Hari</p>
             <p>09.00 - 18.00 WIB</p>
         </div>
 
-        <div class="footer-section">
+        <div>
             <h3>Alamat</h3>
-            <p>Alamat usaha Hello Mell</p>
+            <p>Jalan Garuda 65162 Kedungmonggo East Java</p>
         </div>
 
-        <div class="footer-section">
+        <div>
             <h3>Sosial Media</h3>
             <a href="#">Instagram</a>
             <a href="#">TikTok</a>
@@ -483,26 +482,20 @@ a {
 
 </footer>
 
-<!-- JAVASCRIPT -->
 <script>
 
-/* MENU NAVBAR */
-function toggleMenu() {
-    document.getElementById("navLinks").classList.toggle("show");
-}
-
-/* DATA 12 DESAIN */
+/* DATA DESAIN */
 const designs = {
 
-    "milky nude": {
+    "milky-nude": {
         name: "Milky Nude",
         price: "Mulai Rp50.000",
         description: "Desain nail art bernuansa nude dengan tampilan minimalis, lembut, dan natural. Cocok untuk penampilan sehari-hari maupun acara tertentu.",
         tags: ["Minimalist", "Natural", "Nude"],
-        photos: ["image/gambar pjbl/milky nude.jpg",
-                 "image/gambar pjbl/milkynudee.jpg",
-                 "image/gambar pjbl/milkynudeeee.jpg"
-
+        photos: [
+            "gambar pjbl/milky nude.jpg",
+            "gambar pjbl/milkynudee.jpg",
+            "gambar pjbl/milkynudeeee.jpg"
         ]
     },
 
@@ -511,9 +504,10 @@ const designs = {
         price: "Mulai Rp65.000",
         description: "Desain nail art bernuansa pink dengan dekorasi bunga yang memberikan tampilan manis dan lembut.",
         tags: ["Floral", "Pink", "Cute"],
-        photos: ["image/gambar pjbl/pink blossom.jpg",
-                    "image/gambar pjbl/pinkkblosom.jpg",
-                    "image/gambar pjbl/pinkkkblosom.jpg"
+        photos: [
+            "gambar pjbl/pink blossom.jpg",
+            "gambar pjbl/pinkkblosom.jpg",
+            "gambar pjbl/pinkkkblosom.jpg"
         ]
     },
 
@@ -522,9 +516,10 @@ const designs = {
         price: "Mulai Rp75.000",
         description: "French manicure dengan tampilan modern dan elegan, cocok untuk berbagai kesempatan.",
         tags: ["French", "Elegant", "Classic"],
-        photos: ["image/gambar pjbl/french tip.jpg",
-                    "image/gambar pjbl/frechtipp.jpeg",
-                    "image/gambar pjbl/frechtippp.jpeg"
+        photos: [
+            "gambar pjbl/french tip.jpg",
+            "gambar pjbl/frechtipp.jpeg",
+            "gambar pjbl/frechtippp.jpeg"
         ]
     },
 
@@ -533,9 +528,10 @@ const designs = {
         price: "Mulai Rp80.000",
         description: "Desain nail art dengan dekorasi pita yang menghadirkan tampilan cute dan manis.",
         tags: ["Ribbon", "Cute", "Decorative"],
-        photos: ["image/gambar pjbl/sweet ribbon.jpg",
-                    "image/gambar pjbl/sweetribbonn.jpeg",
-                    "image/gambar pjbl/sweetribonnn.jpeg"
+        photos: [
+            "gambar pjbl/sweet ribbon.jpg",
+            "gambar pjbl/sweetribbonn.jpeg",
+            "gambar pjbl/sweetribonnn.jpeg"
         ]
     },
 
@@ -544,9 +540,10 @@ const designs = {
         price: "Mulai Rp90.000",
         description: "Desain bernuansa gelap dengan detail dekoratif yang memberikan kesan bold dan menarik.",
         tags: ["Dark", "Bold", "Glam"],
-        photos: ["image/gambar pjbl/mignight glam.jpg",
-                    "image/gambar pjbl/midnightt.jpeg",
-                    "image/gambar pjbl/midnighttt.jpeg"
+        photos: [
+            "gambar pjbl/mignight glam.jpg",
+            "gambar pjbl/midnightt.jpeg",
+            "gambar pjbl/midnighttt.jpeg"
         ]
     },
 
@@ -555,74 +552,104 @@ const designs = {
         price: "Mulai Rp100.000",
         description: "Desain nail art elegan dengan dekorasi pearl untuk memberikan detail yang menarik.",
         tags: ["Pearl", "Elegant", "Luxury"],
-        photos: ["image/gambar pjbl/pearl glam.jpg",
-                    "image/gambar pjbl/pearll.jpeg",
-                    "image/gambar pjbl/pearlll.jpeg"
+        photos: [
+            "gambar pjbl/pearl glam.jpg",
+            "gambar pjbl/pearll.jpeg",
+            "gambar pjbl/pearlll.jpeg"
         ]
     },
 
-    "cherry-blossom": {
-        name: "Cherry Blossom",
+    "chrome": {
+        name: "Chrome",
         price: "Mulai Rp85.000",
-        description: "Desain nail art dengan dekorasi bunga sakura dan warna pink lembut yang memberikan kesan manis.",
-        tags: ["Floral", "Pink", "Cute"],
-        photos: ["image/gambar pjbl/cherry blossom.jpg"]
+        description: "Desain nail art dengan efek metalik yang memberikan tampilan modern dan trendy.",
+        tags: ["Chrome", "Metallic", "Modern"],
+        photos: [
+            "gambar pjbl/chrome.jpg",
+            "gambar pjbl/chromee.jpg",
+            "gambar pjbl/mainchrome.jpg"
+        ]
     },
 
-    "lavender-dream": {
-        name: "Lavender Dream",
+    "cateye": {
+        name: "Cat Eye",
         price: "Mulai Rp90.000",
-        description: "Desain bernuansa ungu lavender dengan tampilan lembut dan elegan.",
-        tags: ["Lavender", "Purple", "Elegant"],
-        photos: ["image/gambar pjbl/lavender dream.jpg"]
+        description: "Desain nail art dengan efek kilau yang memberikan tampilan elegan dan menarik.",
+        tags: ["Cat Eye", "Shimmer", "Elegant"],
+        photos: [
+            "gambar pjbl/cateye.jpg",
+            "gambar pjbl/cateyee.jpg",
+            "gambar pjbl/cateyeee.jpg"
+        ]
     },
 
-    "ocean-pearl": {
-        name: "Ocean Pearl",
+    "3d": {
+        name: "3D",
         price: "Mulai Rp95.000",
-        description: "Desain nail art bernuansa biru laut dengan sentuhan dekorasi pearl yang memberikan kesan segar.",
-        tags: ["Ocean", "Blue", "Pearl"],
-        photos: ["image/gambar pjbl/ocean pearl.jpg"]
+        description: "Desain nail art dengan dekorasi timbul yang memberikan tampilan unik dan berdimensi.",
+        tags: ["3D", "Decorative", "Unique"],
+        photos: [
+            "gambar pjbl/tridi.jpg",
+            "gambar pjbl/tridii.jpg",
+            "gambar pjbl/tridiii.jpg"
+        ]
     },
 
-    "red-velvet": {
-        name: "Red Velvet",
+    "ombre": {
+        name: "Ombre",
         price: "Mulai Rp100.000",
-        description: "Desain nail art dengan warna merah yang memberikan kesan berani, menarik, dan elegan.",
-        tags: ["Red", "Bold", "Elegant"],
-        photos: ["image/gambar pjbl/red velvet.jpg"]
+        description: "Desain nail art dengan perpaduan warna yang bertransisi secara perlahan dari satu warna ke warna lainnya.",
+        tags: ["Ombre", "Gradient", "Modern"],
+        photos: [
+            "gambar pjbl/ombre.jpg",
+            "gambar pjbl/ombree.jpg",
+            "gambar pjbl/ombreee.jpg"
+        ]
     },
 
-    "daisy-garden": {
-        name: "Daisy Garden",
+    "polkadot": {
+        name: "Polkadot",
         price: "Mulai Rp85.000",
-        description: "Desain nail art dengan hiasan bunga daisy dan warna cerah yang memberikan tampilan segar.",
-        tags: ["Daisy", "Floral", "Cute"],
-        photos: ["image/gambar pjbl/daisy garden.jpg"]
+        description: "Desain nail art dengan hiasan pola polkadot yang memberikan tampilan ceria dan manis.",
+        tags: ["Polkadot", "Cute", "Pattern"],
+        photos: [
+            "gambar pjbl/polkaaa.jpg",
+            "gambar pjbl/polkaa.jpg",
+            "gambar pjbl/polka.jpg"
+        ]
     },
 
-    "chrome-silver": {
-        name: "Chrome Silver",
+    "leopard": {
+        name: "Leopard",
         price: "Mulai Rp110.000",
-        description: "Desain nail art dengan warna silver dan efek chrome yang memberikan tampilan modern dan bold.",
-        tags: ["Chrome", "Silver", "Modern"],
-        photos: ["image/gambar pjbl/chrome silver.jpg"]
+        description: "Desain nail art dengan pola kulit leopard yang memberikan tampilan bold dan eksentrik.",
+        tags: ["Leopard", "Animal Print", "Bold"],
+        photos: [
+            "gambar pjbl/leoo.jpg",
+            "gambar pjbl/leo.jpg",
+            "gambar pjbl/leooo.jpg"
+        ]
     }
 
 };
 
-/* MENGAMBIL DESAIN DARI URL */
+/* AMBIL DESAIN DARI URL */
 const params = new URLSearchParams(window.location.search);
-const designKey = params.get("design");
-const design = designs[designKey] || designs["milky nude"];
+let designKey = params.get("design");
 
-/* MENAMPILKAN INFORMASI */
+if (!designs[designKey]) {
+    designKey = "milky-nude";
+}
+
+let design = designs[designKey];
+
+/* TAMPILKAN INFORMASI */
 document.getElementById("designName").textContent = design.name;
 document.getElementById("designPrice").textContent = design.price;
 document.getElementById("designDescription").textContent = design.description;
 
-/* MENAMPILKAN TAG */
-const designTags = document.getElementById("designTags");
+/* TAMPILKAN TAG */
+let designTags = document.getElementById("designTags");
 
 design.tags.forEach(function(tag) {
 
@@ -635,9 +662,9 @@ design.tags.forEach(function(tag) {
 
 });
 
-/* MENAMPILKAN FOTO */
-const mainPhoto = document.getElementById("mainPhoto");
-const thumbnailList = document.getElementById("thumbnailList");
+/* TAMPILKAN FOTO */
+let mainPhoto = document.getElementById("mainPhoto");
+let thumbnailList = document.getElementById("thumbnailList");
 
 mainPhoto.src = design.photos[0];
 mainPhoto.alt = design.name;
@@ -662,12 +689,12 @@ design.photos.forEach(function(photo, index) {
 
 });
 
-/* MENGGANTI FOTO UTAMA */
+/* GANTI FOTO */
 function changePhoto(thumbnail) {
 
     mainPhoto.src = thumbnail.src;
 
-    const thumbnails = document.querySelectorAll(".thumbnail");
+    let thumbnails = document.querySelectorAll(".thumbnail");
 
     thumbnails.forEach(function(img) {
         img.classList.remove("active");
@@ -677,11 +704,17 @@ function changePhoto(thumbnail) {
 
 }
 
+/* MENU HP */
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
 /* STATUS LOGIN */
 let statusLogin = localStorage.getItem("statusLogin");
+let role = localStorage.getItem("role");
 let navButtons = document.getElementById("navButtons");
 
-if (statusLogin == "true") {
+if (statusLogin == "true" && role == "pelanggan") {
 
     navButtons.innerHTML =
         '<a href="profilpengguna.html" class="register-btn">Profil</a>';
@@ -696,10 +729,12 @@ if (statusLogin == "true") {
 /* TOMBOL BOOKING */
 let bookingButton = document.getElementById("bookingButton");
 
-if (statusLogin == "true") {
+if (statusLogin == "true" && role == "pelanggan") {
 
     bookingButton.textContent = "Booking Sekarang";
-    bookingButton.href = "booking.html";
+
+    bookingButton.href =
+        "booking.html?design=" + encodeURIComponent(designKey);
 
 } else {
 

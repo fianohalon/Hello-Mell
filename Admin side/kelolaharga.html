@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelola Harga | Hello Mell Admin</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff8fa;
+    color: #5b4149;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    background: #fdeef3;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #d88eaa;
+}
+
+.menu a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    color: #5b4149;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #d88eaa;
+    color: white;
+}
+
+.admin-profile {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.admin-profile h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.admin-profile p {
+    font-size: 12px;
+    color: #927d85;
+    margin-bottom: 15px;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: white;
+    color: #5b4149;
+    cursor: pointer;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 25px 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #927d85;
+}
+
+.studio-status {
+    background: #fde8ef;
+    color: #a95f7c;
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+/* JUDUL */
+.header {
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #927d85;
+    font-size: 14px;
+}
+
+/* RINGKASAN */
+.ringkasan {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.ringkasan-item {
+    background: white;
+    padding: 18px 22px;
+    flex: 1;
+}
+
+.ringkasan-item p {
+    color: #927d85;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.ringkasan-item h2 {
+    font-size: 25px;
+}
+
+/* TOMBOL DAN SEARCH */
+.aksi {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.search {
+    width: 300px;
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid #ead9df;
+    background: white;
+    outline: none;
+}
+
+.btn-tambah {
+    padding: 12px 18px;
+    border: none;
+    background: #d88eaa;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-tambah:hover {
+    background: #bd718f;
+}
+
+/* FORM */
+.form-box {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    display: none;
+}
+
+.form-box h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 11px;
+    border: 1px solid #ead9df;
+    font-family: Arial, Helvetica, sans-serif;
+    outline: none;
+    color: #5b4149;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-tombol {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-simpan {
+    padding: 11px 20px;
+    border: none;
+    background: #d88eaa;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-batal {
+    padding: 11px 20px;
+    border: none;
+    background: #f3e5ea;
+    color: #5b4149;
+    cursor: pointer;
+}
+
+/* DAFTAR HARGA */
+.bagian-harga {
+    margin-bottom: 35px;
+}
+
+.bagian-harga h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.bagian-harga > p {
+    font-size: 13px;
+    color: #927d85;
+    margin-bottom: 18px;
+}
+
+.daftar {
+    background: white;
+}
+
+.item-harga {
+    padding: 18px 20px;
+    border-bottom: 1px solid #f1e5e9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.item-harga:last-child {
+    border-bottom: none;
+}
+
+.info-harga {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-harga h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.info-harga p {
+    color: #927d85;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.harga-kanan {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nominal {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.tombol-item {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-edit {
+    border: none;
+    padding: 9px 12px;
+    background: #fdeef3;
+    color: #a95f7c;
+    cursor: pointer;
+}
+
+.btn-hapus {
+    border: none;
+    padding: 9px 12px;
+    background: #fff0f0;
+    color: #c05b5b;
+    cursor: pointer;
+}
+
+.kosong {
+    padding: 25px;
+    text-align: center;
+    color: #927d85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">Hello <span>Mell.</span></div>
+
+        <nav class="menu">
+            <a href="dasbor.html">Dashboard</a>
+            <a href="kelolareservasi.html">Reservasi</a>
+            <a href="kelolakatalog.html">Kelola Katalog</a>
+            <a href="kelolaharga.html" class="active">Kelola Harga</a>
+            <a href="cet.html">Live Chat</a>
+            <a href="kelolastaff.html">Kelola Staff</a>
+        </nav>
+
+        <div class="admin-profile">
+            <h4>Mellisa Putri</h4>
+            <p>Super Admin</p>
+            <button class="logout-btn" onclick="logoutAdmin()">Keluar Portal</button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <div class="topbar">
+            <div class="breadcrumb">Dashboard / Kelola Harga</div>
+            <div class="studio-status">● Status Studio: Buka • 10.00 - 20.00 WIB</div>
+        </div>
+
+        <div class="header">
+            <h1>Kelola Harga</h1>
+            <p>Atur harga layanan perawatan kuku dan add-on Hello Mell.</p>
+        </div>
+
+        <!-- RINGKASAN -->
+        <div class="ringkasan">
+
+            <div class="ringkasan-item">
+                <p>Total Layanan</p>
+                <h2 id="totalLayanan">21</h2>
+            </div>
+
+            <div class="ringkasan-item">
+                <p>Perawatan Kuku</p>
+                <h2 id="totalPerawatan">9</h2>
+            </div>
+
+            <div class="ringkasan-item">
+                <p>Add-on & Ekstensi</p>
+                <h2 id="totalTambahan">12</h2>
+            </div>
+
+        </div>
+
+        <!-- SEARCH DAN TAMBAH -->
+        <div class="aksi">
+
+            <input type="text" class="search" id="searchHarga"
+            placeholder="Cari nama layanan..."
+            oninput="tampilkanHarga()">
+
+            <button class="btn-tambah" onclick="bukaForm()">
+                + Tambah Layanan
+            </button>
+
+        </div>
+
+        <!-- FORM TAMBAH / EDIT -->
+        <div class="form-box" id="formBox">
+
+            <h2 id="judulForm">Tambah Layanan</h2>
+
+            <form id="formHarga" onsubmit="simpanLayanan(event)">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Nama Layanan</label>
+                        <input type="text" id="namaLayanan" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="kategoriLayanan" required>
+                            <option value="perawatan">Perawatan Kuku</option>
+                            <option value="tambahan">Add-on & Ekstensi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Harga (Rp)</label>
+                        <input type="number" id="hargaLayanan"
+                        min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Satuan (Opsional)</label>
+                        <input type="text" id="satuanLayanan"
+                        placeholder="Contoh: per kuku, per pcs">
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Deskripsi</label>
+                        <textarea id="deskripsiLayanan"
+                        placeholder="Deskripsi layanan..."
+                        required></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-tombol">
+                    <button type="submit" class="btn-simpan">
+                        Simpan Layanan
+                    </button>
+
+                    <button type="button" class="btn-batal"
+                    onclick="tutupForm()">
+                        Batal
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- PERAWATAN -->
+        <section class="bagian-harga">
+
+            <h2>Detail Perawatan Kuku</h2>
+            <p>Daftar layanan perawatan kuku Hello Mell.</p>
+
+            <div class="daftar" id="daftarPerawatan"></div>
+
+        </section>
+
+        <!-- ADD ON -->
+        <section class="bagian-harga">
+
+            <h2>Add-on & Ekstensi</h2>
+            <p>Tambahan layanan, dekorasi, dan ekstensi kuku.</p>
+
+            <div class="daftar" id="daftarTambahan"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+/* DATA PERAWATAN KUKU */
+const perawatanAwal = [
+    {
+        nama: "Express Manicure Clean",
+        deskripsi: "Perawatan kuku sederhana untuk membersihkan dan merapikan kuku.",
+        harga: 25000,
+        satuan: ""
+    },
+    {
+        nama: "Russian E-File Dry Manicure",
+        deskripsi: "Perawatan kutikula menggunakan teknik dry manicure.",
+        harga: 45000,
+        satuan: ""
+    },
+    {
+        nama: "Classic Pedicure Sanitasi",
+        deskripsi: "Perawatan kaki untuk membersihkan dan merapikan kuku kaki.",
+        harga: 35000,
+        satuan: ""
+    },
+    {
+        nama: "Detox Herbal Foot Soak & Reflexology",
+        deskripsi: "Rendam kaki herbal dan pijatan ringan untuk relaksasi.",
+        harga: 50000,
+        satuan: ""
+    },
+    {
+        nama: "Russian Spa Pedicure & Callus Treat",
+        deskripsi: "Perawatan kaki dan pembersihan kulit kaki yang mengeras.",
+        harga: 55000,
+        satuan: ""
+    },
+    {
+        nama: "Bio-Gel Nail Strengthening Therapy",
+        deskripsi: "Perawatan untuk membantu melindungi dan memperkuat kuku.",
+        harga: 40000,
+        satuan: ""
+    },
+    {
+        nama: "Intensive Keratin & Collagen Hand Mask",
+        deskripsi: "Masker tangan dengan perawatan keratin dan kolagen.",
+        harga: 30000,
+        satuan: ""
+    },
+    {
+        nama: "Cuticle Deep Moisture Therapy",
+        deskripsi: "Perawatan kelembapan pada kutikula dan area kuku.",
+        harga: 20000,
+        satuan: ""
+    },
+    {
+        nama: "Ultimate Deluxe Couple Hand Spa",
+        deskripsi: "Paket hand spa untuk dua orang.",
+        harga: 75000,
+        satuan: ""
+    }
+];
+
+/* DATA ADD-ON */
+const tambahanAwal = [
+    {
+        nama: "Soft Gel Full Tip Extension",
+        deskripsi: "Ekstensi kuku menggunakan soft gel full tip.",
+        harga: 45000,
+        satuan: "10 jari"
+    },
+    {
+        nama: "Overlay Hard Gel / Builder Gel",
+        deskripsi: "Lapisan builder gel untuk membantu memperkuat kuku.",
+        harga: 35000,
+        satuan: "set tangan"
+    },
+    {
+        nama: "Polygel Sculpting Extension",
+        deskripsi: "Ekstensi kuku dengan teknik sculpting polygel.",
+        harga: 10000,
+        satuan: "per kuku"
+    },
+    {
+        nama: "3D Charm Resin Pita / Ribbon Korea",
+        deskripsi: "Dekorasi charm pita resin bergaya Korea.",
+        harga: 5000,
+        satuan: "per pcs"
+    },
+    {
+        nama: "3D Jelly Gummy Bear & Heart",
+        deskripsi: "Dekorasi 3D berbentuk gummy bear atau hati.",
+        harga: 6000,
+        satuan: "per pcs"
+    },
+    {
+        nama: "Original Swarovski Crystal Accent",
+        deskripsi: "Dekorasi kuku menggunakan kristal Swarovski.",
+        harga: 8000,
+        satuan: "per pcs"
+    },
+    {
+        nama: "Baroque Pearl & Sea Shell Flakes",
+        deskripsi: "Dekorasi pearl dan serpihan shell bergaya baroque.",
+        harga: 5000,
+        satuan: "per kuku"
+    },
+    {
+        nama: "Full Chrome Mirror Rubbing Effect",
+        deskripsi: "Efek chrome mirror dengan tampilan metallic.",
+        harga: 15000,
+        satuan: "10 jari"
+    },
+    {
+        nama: "French Tip Line Accent / Chrome Cuff",
+        deskripsi: "Aksen garis French tip atau chrome cuff.",
+        harga: 3000,
+        satuan: "per kuku"
+    },
+    {
+        nama: "Safe Removal Gel Polish",
+        deskripsi: "Penghapusan gel polish dengan aman. Gratis jika memasang set baru.",
+        harga: 15000,
+        satuan: "set 10 jari"
+    },
+    {
+        nama: "Safe Removal Hard Gel / Acrylic Extension",
+        deskripsi: "Penghapusan hard gel atau acrylic extension.",
+        harga: 25000,
+        satuan: "10 jari"
+    },
+    {
+        nama: "Nail Repair Patch (Kuku Retak)",
+        deskripsi: "Perbaikan kuku yang retak menggunakan repair patch.",
+        harga: 5000,
+        satuan: "per kuku"
+    }
+];
+
+/* AMBIL DATA LOCAL STORAGE */
+let dataPerawatan = JSON.parse(
+    localStorage.getItem("hargaPerawatanHelloMell")
+);
+
+let dataTambahan = JSON.parse(
+    localStorage.getItem("hargaTambahanHelloMell")
+);
+
+if (!dataPerawatan) {
+    dataPerawatan = perawatanAwal;
+    localStorage.setItem(
+        "hargaPerawatanHelloMell",
+        JSON.stringify(dataPerawatan)
+    );
+}
+
+if (!dataTambahan) {
+    dataTambahan = tambahanAwal;
+    localStorage.setItem(
+        "hargaTambahanHelloMell",
+        JSON.stringify(dataTambahan)
+    );
+}
+
+/* FORMAT RUPIAH */
+function formatRupiah(angka) {
+    return "Rp " + Number(angka).toLocaleString("id-ID");
+}
+
+/* TAMPILKAN DATA */
+function tampilkanHarga() {
+
+    let kata = document.getElementById("searchHarga")
+    .value.toLowerCase();
+
+    let perawatanHTML = "";
+    let tambahanHTML = "";
+
+    dataPerawatan.forEach(function(item, index) {
+
+        if (item.nama.toLowerCase().includes(kata)) {
+
+            perawatanHTML += buatItem(item, "perawatan", index);
+
+        }
+
+    });
+
+    dataTambahan.forEach(function(item, index) {
+
+        if (item.nama.toLowerCase().includes(kata)) {
+
+            tambahanHTML += buatItem(item, "tambahan", index);
+
+        }
+
+    });
+
+    if (perawatanHTML == "") {
+        perawatanHTML = '<div class="kosong">Layanan tidak ditemukan.</div>';
+    }
+
+    if (tambahanHTML == "") {
+        tambahanHTML = '<div class="kosong">Layanan tidak ditemukan.</div>';
+    }
+
+    document.getElementById("daftarPerawatan").innerHTML =
+    perawatanHTML;
+
+    document.getElementById("daftarTambahan").innerHTML =
+    tambahanHTML;
+
+    document.getElementById("totalLayanan").innerText =
+    dataPerawatan.length + dataTambahan.length;
+
+    document.getElementById("totalPerawatan").innerText =
+    dataPerawatan.length;
+
+    document.getElementById("totalTambahan").innerText =
+    dataTambahan.length;
+}
+
+/* MEMBUAT ITEM */
+function buatItem(item, kategori, index) {
+
+    let satuan = item.satuan ? " / " + item.satuan : "";
+
+    return `
+        <div class="item-harga">
+
+            <div class="info-harga">
+                <h3>${item.nama}</h3>
+                <p>${item.deskripsi}</p>
+            </div>
+
+            <div class="harga-kanan">
+
+                <div class="nominal">
+                    ${formatRupiah(item.harga)}${satuan}
+                </div>
+
+                <div class="tombol-item">
+
+                    <button class="btn-edit"
+                    onclick="editLayanan('${kategori}', ${index})">
+                        Edit
+                    </button>
+
+                    <button class="btn-hapus"
+                    onclick="hapusLayanan('${kategori}', ${index})">
+                        Hapus
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    `;
+}
+
+/* BUKA FORM TAMBAH */
+function bukaForm() {
+
+    document.getElementById("formBox").style.display = "block";
+
+    document.getElementById("judulForm").innerText =
+    "Tambah Layanan";
+
+    document.getElementById("formHarga").reset();
+
+    document.getElementById("formHarga").dataset.mode = "tambah";
+
+    document.getElementById("formHarga").dataset.kategoriLama = "";
+
+    document.getElementById("formHarga").dataset.index = "";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+/* TUTUP FORM */
+function tutupForm() {
+
+    document.getElementById("formBox").style.display = "none";
+
+    document.getElementById("formHarga").reset();
+}
+
+/* EDIT LAYANAN */
+function editLayanan(kategori, index) {
+
+    let item;
+
+    if (kategori == "perawatan") {
+        item = dataPerawatan[index];
+    } else {
+        item = dataTambahan[index];
+    }
+
+    document.getElementById("formBox").style.display = "block";
+
+    document.getElementById("judulForm").innerText =
+    "Edit Layanan";
+
+    document.getElementById("namaLayanan").value = item.nama;
+
+    document.getElementById("kategoriLayanan").value = kategori;
+
+    document.getElementById("hargaLayanan").value = item.harga;
+
+    document.getElementById("satuanLayanan").value = item.satuan || "";
+
+    document.getElementById("deskripsiLayanan").value =
+    item.deskripsi;
+
+    document.getElementById("formHarga").dataset.mode = "edit";
+
+    document.getElementById("formHarga").dataset.kategoriLama =
+    kategori;
+
+    document.getElementById("formHarga").dataset.index = index;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+/* SIMPAN LAYANAN */
+function simpanLayanan(event) {
+
+    event.preventDefault();
+
+    let nama = document.getElementById("namaLayanan").value.trim();
+
+    let kategori = document.getElementById("kategoriLayanan").value;
+
+    let harga = Number(document.getElementById("hargaLayanan").value);
+
+    let satuan = document.getElementById("satuanLayanan").value.trim();
+
+    let deskripsi = document.getElementById("deskripsiLayanan").value.trim();
+
+    let mode = document.getElementById("formHarga").dataset.mode;
+
+    let kategoriLama =
+    document.getElementById("formHarga").dataset.kategoriLama;
+
+    let index = Number(document.getElementById("formHarga").dataset.index);
+
+    let itemBaru = {
+        nama: nama,
+        deskripsi: deskripsi,
+        harga: harga,
+        satuan: satuan
+    };
+
+    if (mode == "edit") {
+
+        if (kategoriLama == "perawatan") {
+
+            dataPerawatan.splice(index, 1);
+
+        } else {
+
+            dataTambahan.splice(index, 1);
+
+        }
+
+    }
+
+    if (kategori == "perawatan") {
+
+        if (mode == "edit" && kategoriLama == "perawatan") {
+
+            dataPerawatan.splice(index, 0, itemBaru);
+
+        } else {
+
+            dataPerawatan.push(itemBaru);
+
+        }
+
+    } else {
+
+        if (mode == "edit" && kategoriLama == "tambahan") {
+
+            dataTambahan.splice(index, 0, itemBaru);
+
+        } else {
+
+            dataTambahan.push(itemBaru);
+
+        }
+
+    }
+
+    simpanData();
+
+    tutupForm();
+
+    tampilkanHarga();
+
+    alert("Layanan berhasil disimpan!");
+}
+
+/* HAPUS LAYANAN */
+function hapusLayanan(kategori, index) {
+
+    let yakin = confirm("Yakin ingin menghapus layanan ini?");
+
+    if (!yakin) {
+        return;
+    }
+
+    if (kategori == "perawatan") {
+
+        dataPerawatan.splice(index, 1);
+
+    } else {
+
+        dataTambahan.splice(index, 1);
+
+    }
+
+    simpanData();
+
+    tampilkanHarga();
+
+    alert("Layanan berhasil dihapus!");
+}
+
+/* SIMPAN DATA */
+function simpanData() {
+
+    localStorage.setItem(
+        "hargaPerawatanHelloMell",
+        JSON.stringify(dataPerawatan)
+    );
+
+    localStorage.setItem(
+        "hargaTambahanHelloMell",
+        JSON.stringify(dataTambahan)
+    );
+}
+
+/* LOGOUT */
+function logoutAdmin() {
+
+    let yakin = confirm("Yakin ingin keluar dari portal admin?");
+
+    if (yakin) {
+        window.location.href = "loginwong.html";
+    }
+}
+
+/* TAMPIL AWAL */
+tampilkanHarga();
+
+</script>
+
+</body>
+</html>

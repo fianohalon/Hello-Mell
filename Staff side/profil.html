@@ -1,0 +1,1182 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Staff | Hello Mell</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff8fa;
+    color: #5b4149;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    background: #fdeef3;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #d88eaa;
+}
+
+.menu a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    color: #5b4149;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #d88eaa;
+    color: white;
+}
+
+.staff-profile {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.staff-profile h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.staff-profile p {
+    font-size: 12px;
+    color: #927d85;
+    margin-bottom: 15px;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: white;
+    color: #5b4149;
+    cursor: pointer;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+/* TOPBAR - DISESUAIKAN DENGAN DASHBOARD */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.studio-status {
+    background: #fde8ef;
+    color: #a95f7c;
+    padding: 9px 13px;
+    font-size: 12px;
+    margin-left: auto;
+}
+
+/* JUDUL */
+.page-title {
+    margin-bottom: 25px;
+}
+
+.page-title h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.page-title p {
+    color: #927d85;
+    font-size: 14px;
+}
+
+/* TAB */
+.tabs {
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid #eedce2;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 12px 20px;
+    border: none;
+    background: transparent;
+    color: #927d85;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tab-btn.active {
+    color: #bd718f;
+    border-bottom: 3px solid #d88eaa;
+    font-weight: bold;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid #f1e3e8;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+/* PROFIL */
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.profile-photo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fdeef3;
+    border: 3px solid #f5dce5;
+}
+
+.profile-placeholder {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #fdeef3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    color: #d88eaa;
+}
+
+.profile-details p {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.profile-details strong {
+    display: inline-block;
+    width: 110px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ead9df;
+    outline: none;
+    font-size: 14px;
+    border-radius: 4px;
+    color: #5b4149;
+    font-family: Arial, Helvetica, sans-serif;
+    background: white;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #d88eaa;
+}
+
+.form-group input[readonly] {
+    background: #f8f3f5;
+    color: #927d85;
+    cursor: not-allowed;
+}
+
+.form-group input[type="file"] {
+    display: none;
+}
+
+/* UPLOAD */
+.upload-btn {
+    display: inline-block;
+    padding: 11px 18px;
+    background: #fdeef3;
+    color: #a95f7c;
+    border: 1px solid #edcfda;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.upload-btn:hover {
+    background: #f8e0e9;
+}
+
+/* TOMBOL */
+.btn {
+    padding: 11px 20px;
+    border: none;
+    background: #d88eaa;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.btn:hover {
+    background: #bd718f;
+}
+
+.btn-delete {
+    background: #fff0f2;
+    color: #bd718f;
+    border: 1px solid #edcfda;
+}
+
+.btn-delete:hover {
+    background: #f8e0e9;
+}
+
+/* STATUS KETERSEDIAAN */
+.status-box {
+    background: #fff8fa;
+    border: 1px solid #f1e3e8;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.status-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.status-info p {
+    font-size: 13px;
+    color: #927d85;
+}
+
+.status-label {
+    padding: 7px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-tersedia {
+    background: #e7f5e9;
+    color: #39804a;
+}
+
+.status-break {
+    background: #fff1d9;
+    color: #a87521;
+}
+
+.status-tidak {
+    background: #fde8e8;
+    color: #b65353;
+}
+
+.break-waktu {
+    margin-top: 12px;
+    padding: 12px;
+    background: white;
+    border: 1px solid #f1e3e8;
+    font-size: 13px;
+    color: #927d85;
+}
+
+#formBreak {
+    display: none;
+}
+
+/* PORTOFOLIO */
+.portfolio-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.portfolio-top h3 {
+    margin-bottom: 0;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.portfolio-item {
+    border: 1px solid #f1e3e8;
+    padding: 12px;
+    background: white;
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    background: #fdeef3;
+}
+
+.portfolio-item h4 {
+    font-size: 15px;
+    margin: 12px 0 8px;
+}
+
+.portfolio-item p {
+    font-size: 12px;
+    color: #927d85;
+    margin-bottom: 9px;
+    line-height: 1.5;
+}
+
+.portfolio-info {
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.portfolio-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.portfolio-actions button {
+    flex: 1;
+}
+
+.empty-text {
+    color: #927d85;
+    font-size: 14px;
+    grid-column: 1 / -1;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">Hello <span>Mell.</span></div>
+
+        <nav class="menu">
+            <a href="profil.html" class="active">Profil Saya</a>
+            <a href="dasbur.html">Dashboard</a>
+            <a href="jadwal.html">Jadwal Saya</a>
+        </nav>
+
+        <div class="staff-profile">
+            <h4 id="namaSidebar">Siti Aurelia</h4>
+            <p>Staff Nail Artist</p>
+            <button class="logout-btn" onclick="logoutStaff()">Keluar</button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <div class="studio-status">
+                ● Status Studio: Buka • 10.00 - 20.00 WIB
+            </div>
+        </div>
+
+        <!-- JUDUL -->
+        <div class="page-title">
+            <h2>Profil Saya</h2>
+            <p>Kelola informasi akun dan portofolio hasil pekerjaanmu.</p>
+        </div>
+
+        <!-- TAB -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="bukaTab('profil', this)">Profil</button>
+            <button class="tab-btn" onclick="bukaTab('portfolio', this)">Portofolio</button>
+            <button class="tab-btn" onclick="bukaTab('edit', this)">Edit Akun</button>
+        </div>
+
+        <!-- PROFIL -->
+        <div class="tab-content active" id="profil">
+
+            <div class="card">
+                <h3>Informasi Staff</h3>
+
+                <div class="profile-info">
+
+                    <div id="fotoProfil">
+                        <div class="profile-placeholder">✿</div>
+                    </div>
+
+                    <div class="profile-details">
+                        <p><strong>Nama</strong> <span id="tampilNama">Siti Aurelia</span></p>
+                        <p><strong>No. HP</strong> <span id="tampilHp">081234567890</span></p>
+                        <p><strong>Username</strong> <span id="tampilUsername">sitiaurelia</span></p>
+                        <p><strong>Password</strong> <span>••••••••</span></p>
+                        <p><strong>Spesialisasi</strong> Nail Artist</p>
+                        <p><strong>Status Akun</strong> Aktif</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- STATUS KETERSEDIAAN -->
+            <div class="card">
+
+                <h3>Status Ketersediaan</h3>
+
+                <div class="status-box">
+
+                    <div class="status-info">
+                        <p>Status kamu saat ini:</p>
+                        <span class="status-label status-tersedia" id="labelStatus">
+                            Tersedia
+                        </span>
+                    </div>
+
+                    <p style="font-size:13px;color:#927d85;" id="keteranganStatus">
+                        Kamu sedang tersedia untuk menerima pelanggan.
+                    </p>
+
+                    <div class="break-waktu" id="tampilWaktuBreak" style="display:none;">
+                        Perkiraan selesai break: <strong id="waktuBreakText"></strong>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label>Ubah Status Ketersediaan</label>
+
+                    <select id="pilihStatus" onchange="cekStatus()">
+                        <option value="Tersedia">Tersedia</option>
+                        <option value="Sedang Break">Sedang Break</option>
+                        <option value="Tidak Tersedia">Tidak Tersedia</option>
+                    </select>
+                </div>
+
+                <div id="formBreak">
+                    <div class="form-group">
+                        <label>Perkiraan Selesai Break</label>
+                        <input type="time" id="waktuSelesaiBreak">
+                    </div>
+                </div>
+
+                <button class="btn" onclick="simpanStatus()">
+                    Simpan Status
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PORTOFOLIO -->
+        <div class="tab-content" id="portfolio">
+
+            <div class="card">
+
+                <div class="portfolio-top">
+                    <h3>Portofolio Saya</h3>
+                    <button class="btn" onclick="bukaFormKarya()">+ Tambah Karya</button>
+                </div>
+
+                <div class="portfolio-grid" id="daftarKarya"></div>
+
+            </div>
+
+            <div class="card" id="formKarya" style="display:none;">
+
+                <h3 id="judulFormKarya">Tambah Karya</h3>
+
+                <div class="form-group">
+                    <label>Foto Hasil Nail Art</label>
+
+                    <div style="margin-bottom:12px;">
+                        <img id="previewKarya"
+                             src=""
+                             style="width:130px;height:130px;object-fit:cover;display:none;">
+                    </div>
+
+                    <input type="file" id="fotoKarya" accept="image/*">
+
+                    <label for="fotoKarya" class="upload-btn">
+                        Pilih Foto
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Desain</label>
+                    <input type="text" id="namaKarya" placeholder="Contoh: Pink Blossom">
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <textarea id="deskripsiKarya" placeholder="Ceritakan hasil nail art ini..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Durasi Pengerjaan</label>
+                    <input type="text" id="durasiKarya" placeholder="Contoh: 90 menit">
+                </div>
+
+                <div class="form-group">
+                    <label>Harga</label>
+                    <input type="number" id="hargaKarya" placeholder="Contoh: 85000">
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn" onclick="simpanKarya()">Simpan Karya</button>
+                    <button class="btn btn-delete" onclick="tutupFormKarya()">Batal</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- EDIT AKUN -->
+        <div class="tab-content" id="edit">
+
+            <div class="card">
+
+                <h3>Edit Informasi Akun</h3>
+
+                <div class="form-group">
+                    <label>Foto Profil</label>
+
+                    <div style="margin-bottom:15px;">
+                        <img id="previewFoto"
+                             src=""
+                             style="width:100px;height:100px;object-fit:cover;border-radius:50%;background:#fdeef3;display:none;">
+
+                        <div id="previewKosong" class="profile-placeholder">✿</div>
+                    </div>
+
+                    <input type="file" id="inputFoto" accept="image/*">
+
+                    <label for="inputFoto" class="upload-btn">
+                        Pilih Foto
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="editNama" value="Siti Aurelia">
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor HP</label>
+                    <input type="text" id="editHp" value="081234567890">
+                </div>
+
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="editUsername" value="sitiaurelia" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" value="siti123" readonly>
+                </div>
+
+                <button class="btn" onclick="simpanProfil()">Simpan Perubahan</button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+// DATA PROFIL
+let dataProfil = {
+    nama: "Siti Aurelia",
+    hp: "081234567890",
+    username: "sitiaurelia",
+    password: "siti123",
+    foto: "gambar pjbl/mbak lana.jpg"
+};
+
+// DATA PORTOFOLIO
+let dataKarya = [
+    {
+        nama: "Pink Blossom",
+        deskripsi: "Desain kuku bernuansa pink dengan sentuhan bunga yang manis.",
+        durasi: "90 menit",
+        harga: 85000,
+        foto: "gambar pjbl/pink blossom.jpg"
+    },
+    {
+        nama: "Chrome",
+        deskripsi: "Desain kuku dengan efek chrome yang mengkilap.",
+        durasi: "100 menit",
+        harga: 95000,
+        foto: "gambar pjbl/chrome.jpg"
+    },
+    {
+        nama: "Sweet Ribbon",
+        deskripsi: "Desain kuku dengan hiasan pita yang cantik.",
+        durasi: "120 menit",
+        harga: 100000,
+        foto: "gambar pjbl/sweet ribbon.jpg"
+    }
+];
+
+let indexEdit = -1;
+let fotoBaruKarya = "";
+
+// DATA STATUS
+let dataStatus = JSON.parse(
+    localStorage.getItem("statusKetersediaanStaffHelloMell")
+) || {
+    status: "Tersedia",
+    selesaiBreak: ""
+};
+
+// GANTI TAB
+function bukaTab(nama, tombol) {
+
+    let semuaTab = document.querySelectorAll(".tab-content");
+    let semuaTombol = document.querySelectorAll(".tab-btn");
+
+    semuaTab.forEach(function(tab) {
+        tab.classList.remove("active");
+    });
+
+    semuaTombol.forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(nama).classList.add("active");
+    tombol.classList.add("active");
+
+}
+
+// TAMPILKAN PROFIL
+function tampilProfil() {
+
+    document.getElementById("tampilNama").innerText = dataProfil.nama;
+    document.getElementById("tampilHp").innerText = dataProfil.hp;
+    document.getElementById("tampilUsername").innerText = dataProfil.username;
+
+    document.getElementById("namaSidebar").innerText = dataProfil.nama;
+
+    document.getElementById("editNama").value = dataProfil.nama;
+    document.getElementById("editHp").value = dataProfil.hp;
+    document.getElementById("editUsername").value = dataProfil.username;
+
+    if (dataProfil.foto !== "") {
+
+        document.getElementById("fotoProfil").innerHTML =
+            `<img src="${dataProfil.foto}" class="profile-photo">`;
+
+        document.getElementById("previewFoto").src = dataProfil.foto;
+        document.getElementById("previewFoto").style.display = "block";
+        document.getElementById("previewKosong").style.display = "none";
+
+    }
+
+}
+
+// PILIH FOTO PROFIL
+document.getElementById("inputFoto").addEventListener("change", function() {
+
+    let file = this.files[0];
+
+    if (file) {
+
+        if (!file.type.startsWith("image/")) {
+            alert("Silakan pilih file gambar!");
+            this.value = "";
+            return;
+        }
+
+        let reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            document.getElementById("previewFoto").src = e.target.result;
+            document.getElementById("previewFoto").style.display = "block";
+            document.getElementById("previewKosong").style.display = "none";
+
+        };
+
+        reader.readAsDataURL(file);
+
+    }
+
+});
+
+// SIMPAN PROFIL
+function simpanProfil() {
+
+    let nama = document.getElementById("editNama").value.trim();
+    let hp = document.getElementById("editHp").value.trim();
+
+    if (nama === "" || hp === "") {
+        alert("Nama dan nomor HP harus diisi!");
+        return;
+    }
+
+    dataProfil.nama = nama;
+    dataProfil.hp = hp;
+
+    let file = document.getElementById("inputFoto").files[0];
+
+    if (file) {
+
+        let reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            dataProfil.foto = e.target.result;
+
+            tampilProfil();
+
+            document.getElementById("inputFoto").value = "";
+
+            alert("Profil berhasil diperbarui!");
+
+        };
+
+        reader.readAsDataURL(file);
+
+    } else {
+
+        tampilProfil();
+        alert("Profil berhasil diperbarui!");
+
+    }
+
+}
+
+// CEK STATUS
+function cekStatus() {
+
+    let status = document.getElementById("pilihStatus").value;
+
+    if (status === "Sedang Break") {
+        document.getElementById("formBreak").style.display = "block";
+    } else {
+        document.getElementById("formBreak").style.display = "none";
+    }
+
+}
+
+// TAMPILKAN STATUS
+function tampilStatus() {
+
+    let label = document.getElementById("labelStatus");
+    let keterangan = document.getElementById("keteranganStatus");
+
+    label.className = "status-label";
+
+    document.getElementById("pilihStatus").value = dataStatus.status;
+
+    if (dataStatus.status === "Tersedia") {
+
+        label.innerText = "Tersedia";
+        label.classList.add("status-tersedia");
+
+        keterangan.innerText =
+            "Kamu sedang tersedia untuk menerima pelanggan.";
+
+        document.getElementById("tampilWaktuBreak").style.display = "none";
+
+    } else if (dataStatus.status === "Sedang Break") {
+
+        label.innerText = "Sedang Break";
+        label.classList.add("status-break");
+
+        keterangan.innerText =
+            "Kamu sedang istirahat sementara.";
+
+        if (dataStatus.selesaiBreak) {
+
+            document.getElementById("tampilWaktuBreak").style.display = "block";
+
+            document.getElementById("waktuBreakText").innerText =
+                formatJam(dataStatus.selesaiBreak);
+
+        } else {
+
+            document.getElementById("tampilWaktuBreak").style.display = "none";
+
+        }
+
+    } else {
+
+        label.innerText = "Tidak Tersedia";
+        label.classList.add("status-tidak");
+
+        keterangan.innerText =
+            "Kamu sedang tidak menerima pelanggan.";
+
+        document.getElementById("tampilWaktuBreak").style.display = "none";
+
+    }
+
+    document.getElementById("waktuSelesaiBreak").value =
+        dataStatus.selesaiBreak || "";
+
+    cekStatus();
+
+}
+
+// FORMAT JAM
+function formatJam(waktu) {
+    return waktu + " WIB";
+}
+
+// SIMPAN STATUS
+function simpanStatus() {
+
+    let status = document.getElementById("pilihStatus").value;
+    let selesaiBreak = "";
+
+    if (status === "Sedang Break") {
+
+        selesaiBreak = document.getElementById("waktuSelesaiBreak").value;
+
+        if (selesaiBreak === "") {
+            alert("Silakan isi perkiraan selesai break!");
+            return;
+        }
+
+        let sekarang = new Date();
+
+        let jamSekarang = sekarang.getHours() * 60 + sekarang.getMinutes();
+
+        let bagianJam = selesaiBreak.split(":");
+
+        let jamDipilih =
+            Number(bagianJam[0]) * 60 + Number(bagianJam[1]);
+
+        if (jamDipilih <= jamSekarang) {
+            alert("Jam selesai break harus lebih dari jam sekarang!");
+            return;
+        }
+
+    }
+
+    dataStatus = {
+        status: status,
+        selesaiBreak: selesaiBreak
+    };
+
+    localStorage.setItem(
+        "statusKetersediaanStaffHelloMell",
+        JSON.stringify(dataStatus)
+    );
+
+    tampilStatus();
+
+    alert("Status ketersediaan berhasil diperbarui!");
+
+}
+
+// BUKA FORM KARYA BARU
+function bukaFormKarya() {
+
+    indexEdit = -1;
+    fotoBaruKarya = "";
+
+    document.getElementById("judulFormKarya").innerText = "Tambah Karya";
+
+    document.getElementById("namaKarya").value = "";
+    document.getElementById("deskripsiKarya").value = "";
+    document.getElementById("durasiKarya").value = "";
+    document.getElementById("hargaKarya").value = "";
+
+    document.getElementById("fotoKarya").value = "";
+    document.getElementById("previewKarya").src = "";
+    document.getElementById("previewKarya").style.display = "none";
+
+    document.getElementById("formKarya").style.display = "block";
+
+    document.getElementById("formKarya").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// EDIT KARYA
+function editKarya(index) {
+
+    indexEdit = index;
+
+    let karya = dataKarya[index];
+
+    fotoBaruKarya = "";
+
+    document.getElementById("judulFormKarya").innerText = "Edit Karya";
+
+    document.getElementById("namaKarya").value = karya.nama;
+    document.getElementById("deskripsiKarya").value = karya.deskripsi;
+    document.getElementById("durasiKarya").value = karya.durasi;
+    document.getElementById("hargaKarya").value = karya.harga;
+
+    document.getElementById("fotoKarya").value = "";
+    document.getElementById("previewKarya").src = karya.foto;
+    document.getElementById("previewKarya").style.display = "block";
+
+    document.getElementById("formKarya").style.display = "block";
+
+    document.getElementById("formKarya").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// PREVIEW FOTO KARYA
+document.getElementById("fotoKarya").addEventListener("change", function() {
+
+    let file = this.files[0];
+
+    if (file) {
+
+        if (!file.type.startsWith("image/")) {
+            alert("Silakan pilih file gambar!");
+            this.value = "";
+            return;
+        }
+
+        let reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            fotoBaruKarya = e.target.result;
+
+            document.getElementById("previewKarya").src = e.target.result;
+            document.getElementById("previewKarya").style.display = "block";
+
+        };
+
+        reader.readAsDataURL(file);
+
+    }
+
+});
+
+// SIMPAN KARYA
+function simpanKarya() {
+
+    let nama = document.getElementById("namaKarya").value.trim();
+    let deskripsi = document.getElementById("deskripsiKarya").value.trim();
+    let durasi = document.getElementById("durasiKarya").value.trim();
+    let harga = document.getElementById("hargaKarya").value;
+
+    if (nama === "" || deskripsi === "" || durasi === "" || harga === "") {
+        alert("Semua informasi karya harus diisi!");
+        return;
+    }
+
+    if (Number(harga) <= 0) {
+        alert("Harga harus lebih dari 0!");
+        return;
+    }
+
+    let foto = fotoBaruKarya;
+
+    if (foto === "" && indexEdit !== -1) {
+        foto = dataKarya[indexEdit].foto;
+    }
+
+    if (foto === "") {
+        alert("Silakan pilih foto karya terlebih dahulu!");
+        return;
+    }
+
+    let karya = {
+        nama: nama,
+        deskripsi: deskripsi,
+        durasi: durasi,
+        harga: Number(harga),
+        foto: foto
+    };
+
+    if (indexEdit === -1) {
+
+        dataKarya.push(karya);
+        alert("Karya berhasil ditambahkan!");
+
+    } else {
+
+        dataKarya[indexEdit] = karya;
+        alert("Karya berhasil diperbarui!");
+
+    }
+
+    tampilKarya();
+    tutupFormKarya();
+
+}
+
+// TUTUP FORM
+function tutupFormKarya() {
+
+    document.getElementById("formKarya").style.display = "none";
+
+    document.getElementById("fotoKarya").value = "";
+
+    fotoBaruKarya = "";
+    indexEdit = -1;
+
+}
+
+// TAMPILKAN PORTOFOLIO
+function tampilKarya() {
+
+    let tempat = document.getElementById("daftarKarya");
+
+    tempat.innerHTML = "";
+
+    if (dataKarya.length === 0) {
+
+        tempat.innerHTML =
+            '<p class="empty-text">Belum ada karya yang ditambahkan.</p>';
+
+        return;
+
+    }
+
+    dataKarya.forEach(function(karya, index) {
+
+        tempat.innerHTML += `
+            <div class="portfolio-item">
+
+                <img src="${karya.foto}" alt="${karya.nama}"
+                     onerror="this.style.display='none'">
+
+                <h4>${karya.nama}</h4>
+
+                <p>${karya.deskripsi}</p>
+
+                <div class="portfolio-info">
+                    <p>Durasi: ${karya.durasi}</p>
+                    <p>Harga: Rp${Number(karya.harga).toLocaleString("id-ID")}</p>
+                </div>
+
+                <div class="portfolio-actions">
+                    <button class="btn" onclick="editKarya(${index})">
+                        Edit
+                    </button>
+
+                    <button class="btn btn-delete" onclick="hapusKarya(${index})">
+                        Hapus
+                    </button>
+                </div>
+
+            </div>
+        `;
+
+    });
+
+}
+
+// HAPUS KARYA
+function hapusKarya(index) {
+
+    if (confirm("Yakin ingin menghapus karya ini?")) {
+
+        dataKarya.splice(index, 1);
+        tampilKarya();
+
+    }
+
+}
+
+// LOGOUT
+function logoutStaff() {
+    if (confirm("Yakin ingin keluar dari akun?")) {
+        localStorage.removeItem("loginStaffHelloMell");
+        localStorage.removeItem("staffLoginHelloMell");
+        window.location.href = "../Admin side/loginwong.html";
+    }
+}
+
+// TAMPILAN AWAL
+tampilProfil();
+tampilKarya();
+tampilStatus();
+
+</script>
+
+</body>
+</html>

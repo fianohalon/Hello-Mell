@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelola Staff | Hello Mell Admin</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff8fa;
+    color: #5b4149;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    background: #fdeef3;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #d88eaa;
+}
+
+.menu a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    color: #5b4149;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #d88eaa;
+    color: white;
+}
+
+.admin-profile {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.admin-profile h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.admin-profile p {
+    font-size: 12px;
+    color: #927d85;
+    margin-bottom: 15px;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: white;
+    color: #5b4149;
+    cursor: pointer;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 25px 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #927d85;
+}
+
+.studio-status {
+    background: #fde8ef;
+    color: #a95f7c;
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+h2 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #927d85;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* BUTTON */
+.add-btn {
+    background: #d88eaa;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.add-btn:hover {
+    background: #bd718f;
+}
+
+/* SEARCH */
+.search {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ead5dd;
+    background: white;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+/* TABLE */
+.table-container {
+    background: white;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    font-size: 13px;
+    border-bottom: 1px solid #f3e6eb;
+}
+
+th {
+    background: #fdeef3;
+}
+
+.edit-btn {
+    background: #f5dce6;
+    color: #5b4149;
+    border: none;
+    padding: 7px 10px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.delete-btn {
+    background: #f8e2e2;
+    color: #a14d4d;
+    border: none;
+    padding: 7px 10px;
+    cursor: pointer;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #927d85;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(70, 40, 50, 0.35);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ead5dd;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #d88eaa;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.save-btn, .cancel-btn {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    cursor: pointer;
+}
+
+.save-btn {
+    background: #d88eaa;
+    color: white;
+}
+
+.cancel-btn {
+    background: #f3e6eb;
+    color: #5b4149;
+}
+
+.note {
+    font-size: 12px;
+    color: #927d85;
+    margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">Hello <span>Mell.</span></div>
+
+        <nav class="menu">
+            <a href="dasbor.html">Dashboard</a>
+            <a href="kelolareservasi.html">Reservasi</a>
+            <a href="kelolakatalog.html">Kelola Katalog</a>
+            <a href="kelolaharga.html">Kelola Harga</a>
+            <a href="cet.html">Live Chat</a>
+            <a href="kelolastaff.html" class="active">Kelola Staff</a>
+        </nav>
+
+        <div class="admin-profile">
+            <h4>Mellisa Putri</h4>
+            <p>Super Admin</p>
+            <button class="logout-btn" onclick="logoutAdmin()">Keluar Portal</button>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <div class="topbar">
+            <div class="breadcrumb">Dashboard / Kelola Staff</div>
+            <div class="studio-status">● Status Studio: Buka • 10.00 - 20.00 WIB</div>
+        </div>
+
+        <h2>Kelola Staff</h2>
+        <p class="subtitle">Kelola data dan akun nail artist Hello Mell.</p>
+
+        <button class="add-btn" onclick="bukaForm()">+ Tambah Staff</button>
+
+        <input
+            type="text"
+            class="search"
+            id="search"
+            placeholder="Cari nama atau username staff..."
+            oninput="tampilkanStaff()"
+        >
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Staff</th>
+                        <th>No. HP</th>
+                        <th>Username</th>
+                        <th>Komisi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelStaff"></tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+<!-- FORM STAFF -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+
+        <h3 id="judulForm">Tambah Staff</h3>
+
+        <form id="formStaff">
+
+            <input type="hidden" id="indexStaff">
+
+            <div class="form-group">
+                <label>Nama Staff</label>
+                <input type="text" id="nama" required>
+            </div>
+
+            <div class="form-group">
+                <label>Nomor HP</label>
+                <input type="tel" id="telepon" required>
+            </div>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password">
+                <p class="note" id="catatanPassword">
+                    Password wajib diisi saat menambahkan staff.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label>Komisi (%)</label>
+                <input type="number" id="komisi" min="0" max="100" required>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="save-btn">Simpan</button>
+                <button type="button" class="cancel-btn" onclick="tutupForm()">Batal</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+
+// DATA STAFF AWAL
+let dataAwal = [
+    {
+        nama: "Siti Aurelia",
+        telepon: "081234567890",
+        username: "sitiaurelia",
+        password: "siti123",
+        komisi: 10
+    },
+    {
+        nama: "Karin",
+        telepon: "081234567891",
+        username: "karin",
+        password: "karin123",
+        komisi: 10
+    },
+    {
+        nama: "Adellia",
+        telepon: "081234567892",
+        username: "adellia",
+        password: "adellia123",
+        komisi: 10
+    }
+];
+
+// MENGAMBIL DATA STAFF
+let staff = JSON.parse(localStorage.getItem("staffHelloMell"));
+
+if (staff == null) {
+    staff = dataAwal;
+    localStorage.setItem("staffHelloMell", JSON.stringify(staff));
+}
+
+// MENAMPILKAN STAFF
+function tampilkanStaff() {
+
+    let tabel = document.getElementById("tabelStaff");
+    let cari = document.getElementById("search").value.toLowerCase();
+
+    tabel.innerHTML = "";
+
+    let hasil = staff.filter(function(s) {
+        return s.nama.toLowerCase().includes(cari) ||
+               s.username.toLowerCase().includes(cari);
+    });
+
+    if (hasil.length == 0) {
+        tabel.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">Staff tidak ditemukan.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    hasil.forEach(function(s, index) {
+
+        let nomor = staff.indexOf(s);
+
+        tabel.innerHTML += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${aman(s.nama)}</td>
+                <td>${aman(s.telepon)}</td>
+                <td>${aman(s.username)}</td>
+                <td>${s.komisi}%</td>
+                <td>
+                    <button class="edit-btn" onclick="editStaff(${nomor})">Edit</button>
+                    <button class="delete-btn" onclick="hapusStaff(${nomor})">Hapus</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+// MEMBUKA FORM
+function bukaForm() {
+
+    document.getElementById("formStaff").reset();
+    document.getElementById("indexStaff").value = "";
+    document.getElementById("judulForm").innerText = "Tambah Staff";
+    document.getElementById("password").required = true;
+
+    document.getElementById("catatanPassword").innerText =
+        "Password wajib diisi saat menambahkan staff.";
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+// MENUTUP FORM
+function tutupForm() {
+    document.getElementById("modal").style.display = "none";
+}
+
+// TAMBAH DAN EDIT STAFF
+document.getElementById("formStaff").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let index = document.getElementById("indexStaff").value;
+
+    let nama = document.getElementById("nama").value.trim();
+    let telepon = document.getElementById("telepon").value.trim();
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value;
+    let komisi = document.getElementById("komisi").value;
+
+    // CEK USERNAME
+    let usernameDipakai = staff.some(function(s, i) {
+        return s.username.toLowerCase() == username.toLowerCase()
+        && i != index;
+    });
+
+    if (usernameDipakai) {
+        alert("Username sudah digunakan!");
+        return;
+    }
+
+    if (index == "") {
+
+        staff.push({
+            nama: nama,
+            telepon: telepon,
+            username: username,
+            password: password,
+            komisi: komisi
+        });
+
+        alert("Staff berhasil ditambahkan!");
+
+    } else {
+
+        staff[index].nama = nama;
+        staff[index].telepon = telepon;
+        staff[index].username = username;
+        staff[index].komisi = komisi;
+
+        if (password != "") {
+            staff[index].password = password;
+        }
+
+        alert("Data staff berhasil diperbarui!");
+    }
+
+    simpanStaff();
+    tutupForm();
+    tampilkanStaff();
+
+});
+
+// EDIT STAFF
+function editStaff(index) {
+
+    document.getElementById("indexStaff").value = index;
+    document.getElementById("nama").value = staff[index].nama;
+    document.getElementById("telepon").value = staff[index].telepon;
+    document.getElementById("username").value = staff[index].username;
+    document.getElementById("komisi").value = staff[index].komisi;
+
+    document.getElementById("password").value = "";
+    document.getElementById("password").required = false;
+
+    document.getElementById("judulForm").innerText = "Edit Staff";
+
+    document.getElementById("catatanPassword").innerText =
+        "Kosongkan jika password tidak ingin diganti.";
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+// HAPUS STAFF
+function hapusStaff(index) {
+
+    let yakin = confirm("Yakin ingin menghapus staff ini?");
+
+    if (yakin) {
+        staff.splice(index, 1);
+        simpanStaff();
+        tampilkanStaff();
+        alert("Staff berhasil dihapus!");
+    }
+}
+
+// SIMPAN DATA
+function simpanStaff() {
+    localStorage.setItem("staffHelloMell", JSON.stringify(staff));
+}
+
+// MENGAMANKAN TEKS
+function aman(teks) {
+    return String(teks).replace(/[&<>"']/g, function(huruf) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[huruf];
+    });
+}
+
+// LOGOUT
+function logoutAdmin() {
+    window.location.href = "loginwong.html";
+}
+
+// TAMPILKAN DATA
+tampilkanStaff();
+
+</script>
+
+</body>
+</html>
