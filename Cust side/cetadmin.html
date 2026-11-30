@@ -284,58 +284,33 @@ a {
     font-size: 12px;
 }
 
-/* HP */
-@media (max-width: 700px) {
-    .navbar {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .nav-links {
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .chat-container {
-        flex-direction: column;
-        padding: 0 6% 40px;
-    }
-
-    .contact-box {
-        width: 100%;
-    }
-
-    .chat-box {
-        min-height: 450px;
-    }
-
-    .footer-container {
-        grid-template-columns: 1fr 1fr;
-    }
-}
 </style>
 </head>
 
 <body>
 
 <!-- NAVBAR -->
-<header class="navbar">
+   <!-- NAVBAR -->
+    <header class="navbar">
 
-    <div class="logo">
-        Hello <span>Mell.</span>
-    </div>
+        <div class="logo">
+            Hello <span>Mell.</span>
+        </div>
 
-    <nav class="nav-links">
-        <a href="ikibrandae.html">Beranda</a>
-        <a href="ikikatalog.html">Katalog</a>
-        <a href="ikidaftarharga.html">Daftar Harga</a>
-        <a href="profilewong.html">Portofolio Nail Artist</a>
-        <a href="cetadmin.html" class="active">Chat Admin</a>
-    </nav>
+        <nav class="nav-links" id="navLinks">
+            <a href="ikibrandae.html">Beranda</a>
+            <a href="ikikatalog.html">Katalog</a>
+            <a href="ikidaftarharga.html">Daftar Harga</a>
+            <a href="profilewong.html">Portofolio Nail Artist</a>
+            <a href="cetadmin.html" class="active">Chat Admin</a>
+        </nav>
 
-    <div id="navButtons"></div>
+       <div class="nav-buttons" id="navButtons">
+    <a href="login.html" class="register-btn">Masuk</a>
+</div>
+</div>
 
-</header>
+    </header>
 
 <!-- JUDUL -->
 <div class="header">
@@ -440,7 +415,7 @@ let role = localStorage.getItem("role");
 let navButtons = document.getElementById("navButtons");
 
 if (login == "true" && role == "pelanggan") {
-    navButtons.innerHTML = '<a href="profilpengguna.html" class="register-btn">Profil</a>';
+    navButtons.innerHTML = '<a href="propil.html" class="register-btn">Profil</a>';
 } else {
     navButtons.innerHTML = '<a href="login.html" class="register-btn">Masuk</a>';
 }

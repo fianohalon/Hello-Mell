@@ -424,8 +424,6 @@ a {
         <a href="login.html" class="register-btn">Masuk</a>
     </div>
 
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
-
 </header>
 
 <!-- HEADER KATALOG -->
@@ -739,7 +737,7 @@ let role = localStorage.getItem("role");
 let navButtons = document.getElementById("navButtons");
 
 if (statusLogin == "true" && role == "pelanggan") {
-    navButtons.innerHTML = '<a href="profilpengguna.html" class="register-btn">Profil</a>';
+    navButtons.innerHTML = '<a href="propil.html" class="register-btn">Profil</a>';
 } else {
     navButtons.innerHTML = '<a href="login.html" class="register-btn">Masuk</a>';
 }
