@@ -24,7 +24,7 @@ body {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+
 .sidebar {
     width: 220px;
     background: #fdeef3;
@@ -84,14 +84,14 @@ body {
     cursor: pointer;
 }
 
-/* MAIN */
+
 .main {
     flex: 1;
     padding: 30px;
     min-width: 0;
 }
 
-/* TOPBAR - DISESUAIKAN DENGAN DASHBOARD */
+
 .topbar {
     display: flex;
     justify-content: space-between;
@@ -108,7 +108,7 @@ body {
     margin-left: auto;
 }
 
-/* JUDUL */
+
 .page-title {
     margin-bottom: 25px;
 }
@@ -123,7 +123,7 @@ body {
     font-size: 14px;
 }
 
-/* TAB */
+
 .tabs {
     display: flex;
     gap: 10px;
@@ -155,7 +155,7 @@ body {
     display: block;
 }
 
-/* CARD */
+
 .card {
     background: white;
     padding: 25px;
@@ -168,7 +168,7 @@ body {
     margin-bottom: 20px;
 }
 
-/* PROFIL */
+
 .profile-info {
     display: flex;
     align-items: center;
@@ -207,7 +207,7 @@ body {
     width: 110px;
 }
 
-/* FORM */
+
 .form-group {
     margin-bottom: 18px;
 }
@@ -254,7 +254,7 @@ body {
     display: none;
 }
 
-/* UPLOAD */
+
 .upload-btn {
     display: inline-block;
     padding: 11px 18px;
@@ -270,7 +270,7 @@ body {
     background: #f8e0e9;
 }
 
-/* TOMBOL */
+
 .btn {
     padding: 11px 20px;
     border: none;
@@ -295,7 +295,7 @@ body {
     background: #f8e0e9;
 }
 
-/* STATUS KETERSEDIAAN */
+
 .status-box {
     background: #fff8fa;
     border: 1px solid #f1e3e8;
@@ -352,7 +352,7 @@ body {
     display: none;
 }
 
-/* PORTOFOLIO */
+
 .portfolio-top {
     display: flex;
     justify-content: space-between;
@@ -429,7 +429,7 @@ body {
 
 <div class="container">
 
-    <!-- SIDEBAR -->
+    
     <aside class="sidebar">
 
         <div class="logo">Hello <span>Mell.</span></div>
@@ -448,30 +448,30 @@ body {
 
     </aside>
 
-    <!-- MAIN -->
+    
     <main class="main">
 
-        <!-- TOPBAR -->
+        
         <div class="topbar">
             <div class="studio-status">
                 ● Status Studio: Buka • 10.00 - 20.00 WIB
             </div>
         </div>
 
-        <!-- JUDUL -->
+        
         <div class="page-title">
             <h2>Profil Saya</h2>
             <p>Kelola informasi akun dan portofolio hasil pekerjaanmu.</p>
         </div>
 
-        <!-- TAB -->
+       
         <div class="tabs">
             <button class="tab-btn active" onclick="bukaTab('profil', this)">Profil</button>
             <button class="tab-btn" onclick="bukaTab('portfolio', this)">Portofolio</button>
             <button class="tab-btn" onclick="bukaTab('edit', this)">Edit Akun</button>
         </div>
 
-        <!-- PROFIL -->
+       
         <div class="tab-content active" id="profil">
 
             <div class="card">
@@ -495,7 +495,7 @@ body {
                 </div>
             </div>
 
-            <!-- STATUS KETERSEDIAAN -->
+           
             <div class="card">
 
                 <h3>Status Ketersediaan</h3>
@@ -544,7 +544,7 @@ body {
 
         </div>
 
-        <!-- PORTOFOLIO -->
+        
         <div class="tab-content" id="portfolio">
 
             <div class="card">
@@ -607,7 +607,7 @@ body {
 
         </div>
 
-        <!-- EDIT AKUN -->
+       
         <div class="tab-content" id="edit">
 
             <div class="card">
@@ -664,7 +664,7 @@ body {
 
 <script>
 
-// DATA PROFIL
+
 let dataProfil = {
     nama: "Siti Aurelia",
     hp: "081234567890",
@@ -673,7 +673,7 @@ let dataProfil = {
     foto: "gambar pjbl/mbak lana.jpg"
 };
 
-// DATA PORTOFOLIO
+
 let dataKarya = [
     {
         nama: "Pink Blossom",
@@ -701,7 +701,7 @@ let dataKarya = [
 let indexEdit = -1;
 let fotoBaruKarya = "";
 
-// DATA STATUS
+
 let dataStatus = JSON.parse(
     localStorage.getItem("statusKetersediaanStaffHelloMell")
 ) || {
@@ -709,7 +709,7 @@ let dataStatus = JSON.parse(
     selesaiBreak: ""
 };
 
-// GANTI TAB
+
 function bukaTab(nama, tombol) {
 
     let semuaTab = document.querySelectorAll(".tab-content");
@@ -728,7 +728,7 @@ function bukaTab(nama, tombol) {
 
 }
 
-// TAMPILKAN PROFIL
+
 function tampilProfil() {
 
     document.getElementById("tampilNama").innerText = dataProfil.nama;
@@ -754,7 +754,7 @@ function tampilProfil() {
 
 }
 
-// PILIH FOTO PROFIL
+
 document.getElementById("inputFoto").addEventListener("change", function() {
 
     let file = this.files[0];
@@ -783,7 +783,7 @@ document.getElementById("inputFoto").addEventListener("change", function() {
 
 });
 
-// SIMPAN PROFIL
+
 function simpanProfil() {
 
     let nama = document.getElementById("editNama").value.trim();
@@ -826,7 +826,7 @@ function simpanProfil() {
 
 }
 
-// CEK STATUS
+
 function cekStatus() {
 
     let status = document.getElementById("pilihStatus").value;
@@ -839,7 +839,7 @@ function cekStatus() {
 
 }
 
-// TAMPILKAN STATUS
+
 function tampilStatus() {
 
     let label = document.getElementById("labelStatus");
@@ -899,12 +899,12 @@ function tampilStatus() {
 
 }
 
-// FORMAT JAM
+
 function formatJam(waktu) {
     return waktu + " WIB";
 }
 
-// SIMPAN STATUS
+
 function simpanStatus() {
 
     let status = document.getElementById("pilihStatus").value;
@@ -951,7 +951,7 @@ function simpanStatus() {
 
 }
 
-// BUKA FORM KARYA BARU
+
 function bukaFormKarya() {
 
     indexEdit = -1;
@@ -976,7 +976,7 @@ function bukaFormKarya() {
 
 }
 
-// EDIT KARYA
+
 function editKarya(index) {
 
     indexEdit = index;
@@ -1004,7 +1004,7 @@ function editKarya(index) {
 
 }
 
-// PREVIEW FOTO KARYA
+
 document.getElementById("fotoKarya").addEventListener("change", function() {
 
     let file = this.files[0];
@@ -1034,7 +1034,7 @@ document.getElementById("fotoKarya").addEventListener("change", function() {
 
 });
 
-// SIMPAN KARYA
+
 function simpanKarya() {
 
     let nama = document.getElementById("namaKarya").value.trim();
@@ -1088,7 +1088,6 @@ function simpanKarya() {
 
 }
 
-// TUTUP FORM
 function tutupFormKarya() {
 
     document.getElementById("formKarya").style.display = "none";
@@ -1100,7 +1099,6 @@ function tutupFormKarya() {
 
 }
 
-// TAMPILKAN PORTOFOLIO
 function tampilKarya() {
 
     let tempat = document.getElementById("daftarKarya");
@@ -1150,7 +1148,6 @@ function tampilKarya() {
 
 }
 
-// HAPUS KARYA
 function hapusKarya(index) {
 
     if (confirm("Yakin ingin menghapus karya ini?")) {
@@ -1162,7 +1159,6 @@ function hapusKarya(index) {
 
 }
 
-// LOGOUT
 function logoutStaff() {
     if (confirm("Yakin ingin keluar dari akun?")) {
         localStorage.removeItem("loginStaffHelloMell");
@@ -1171,7 +1167,6 @@ function logoutStaff() {
     }
 }
 
-// TAMPILAN AWAL
 tampilProfil();
 tampilKarya();
 tampilStatus();

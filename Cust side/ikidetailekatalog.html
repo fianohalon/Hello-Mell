@@ -24,7 +24,6 @@ a {
     color: inherit;
 }
 
-/* NAVBAR */
 .navbar {
     display: flex;
     align-items: center;
@@ -80,7 +79,6 @@ a {
     color: #5b4149;
 }
 
-/* DETAIL */
 .detail-container {
     padding: 50px 8% 80px;
 }
@@ -102,7 +100,6 @@ a {
     align-items: start;
 }
 
-/* FOTO */
 .product-gallery {
     width: 100%;
 }
@@ -134,7 +131,6 @@ a {
     border-color: #d88eaa;
 }
 
-/* INFORMASI */
 .detail-info {
     padding-top: 10px;
 }
@@ -265,99 +261,11 @@ a {
     color: #876c77;
     font-size: 13px;
 }
-
-/* TABLET */
-@media (max-width: 900px) {
-    .navbar {
-        padding: 20px 5%;
-    }
-
-    .nav-links {
-        gap: 15px;
-    }
-
-    .detail-content {
-        grid-template-columns: 40% 1fr;
-        gap: 25px;
-    }
-
-    .detail-info h1 {
-        font-size: 30px;
-    }
-
-    .footer-container {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-/* HP */
-@media (max-width: 600px) {
-    .navbar {
-        flex-wrap: wrap;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        padding-top: 20px;
-        gap: 20px;
-    }
-
-    .nav-links.show {
-        display: flex;
-    }
-
-    .nav-buttons {
-        margin-left: auto;
-        margin-right: 15px;
-    }
-
-    .register-btn {
-        padding: 8px 15px;
-        font-size: 13px;
-    }
-
-    .detail-container {
-        padding: 35px 6% 60px;
-    }
-
-    .detail-content {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .detail-info {
-        padding-top: 0;
-    }
-
-    .detail-info h1 {
-        font-size: 28px;
-    }
-
-    .detail-price {
-        font-size: 20px;
-    }
-
-    .footer {
-        padding: 40px 6% 20px;
-    }
-
-    .footer-container {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-}
 </style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
 <header class="navbar">
 
     <div class="logo">Hello <span>Mell.</span></div>
@@ -378,7 +286,6 @@ a {
 
 </header>
 
-<!-- DETAIL DESAIN -->
 <main class="detail-container">
 
     <div class="breadcrumb">
@@ -442,7 +349,6 @@ a {
 
 </main>
 
-<!-- FOOTER -->
 <footer class="footer">
 
     <div class="footer-container">
@@ -484,7 +390,6 @@ a {
 
 <script>
 
-/* DATA DESAIN */
 const designs = {
 
     "milky-nude": {
@@ -633,7 +538,6 @@ const designs = {
 
 };
 
-/* AMBIL DESAIN DARI URL */
 const params = new URLSearchParams(window.location.search);
 let designKey = params.get("design");
 
@@ -643,12 +547,10 @@ if (!designs[designKey]) {
 
 let design = designs[designKey];
 
-/* TAMPILKAN INFORMASI */
 document.getElementById("designName").textContent = design.name;
 document.getElementById("designPrice").textContent = design.price;
 document.getElementById("designDescription").textContent = design.description;
 
-/* TAMPILKAN TAG */
 let designTags = document.getElementById("designTags");
 
 design.tags.forEach(function(tag) {
@@ -662,7 +564,6 @@ design.tags.forEach(function(tag) {
 
 });
 
-/* TAMPILKAN FOTO */
 let mainPhoto = document.getElementById("mainPhoto");
 let thumbnailList = document.getElementById("thumbnailList");
 
@@ -689,7 +590,6 @@ design.photos.forEach(function(photo, index) {
 
 });
 
-/* GANTI FOTO */
 function changePhoto(thumbnail) {
 
     mainPhoto.src = thumbnail.src;
@@ -704,12 +604,10 @@ function changePhoto(thumbnail) {
 
 }
 
-/* MENU HP */
 function toggleMenu() {
     document.getElementById("navLinks").classList.toggle("show");
 }
 
-/* STATUS LOGIN */
 let statusLogin = localStorage.getItem("statusLogin");
 let role = localStorage.getItem("role");
 let navButtons = document.getElementById("navButtons");
@@ -726,7 +624,6 @@ if (statusLogin == "true" && role == "pelanggan") {
 
 }
 
-/* TOMBOL BOOKING */
 let bookingButton = document.getElementById("bookingButton");
 
 if (statusLogin == "true" && role == "pelanggan") {

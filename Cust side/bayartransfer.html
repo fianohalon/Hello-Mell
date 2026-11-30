@@ -162,7 +162,6 @@
 
 <script>
 
-    // Mengambil data booking
     let booking = JSON.parse(localStorage.getItem("bookingTerakhir"));
 
     // Menampilkan total pembayaran
@@ -171,7 +170,7 @@
             "Rp" + booking.total.toLocaleString("id-ID");
     }
 
-    // Konfirmasi pembayaran
+    
     function sudahBayar() {
 
         if (!booking) {

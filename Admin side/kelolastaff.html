@@ -24,7 +24,7 @@ body {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+
 .sidebar {
     width: 220px;
     background: #fdeef3;
@@ -84,7 +84,7 @@ body {
     cursor: pointer;
 }
 
-/* MAIN */
+
 .main {
     flex: 1;
     padding: 25px 30px;
@@ -121,7 +121,7 @@ h2 {
     margin-bottom: 25px;
 }
 
-/* BUTTON */
+
 .add-btn {
     background: #d88eaa;
     color: white;
@@ -135,7 +135,7 @@ h2 {
     background: #bd718f;
 }
 
-/* SEARCH */
+
 .search {
     width: 100%;
     padding: 12px;
@@ -145,7 +145,7 @@ h2 {
     outline: none;
 }
 
-/* TABLE */
+
 .table-container {
     background: white;
     overflow-x: auto;
@@ -191,7 +191,7 @@ th {
     color: #927d85;
 }
 
-/* MODAL */
+
 .modal {
     display: none;
     position: fixed;
@@ -272,7 +272,6 @@ th {
 
 <div class="container">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="logo">Hello <span>Mell.</span></div>
 
@@ -292,7 +291,6 @@ th {
         </div>
     </aside>
 
-    <!-- MAIN -->
     <main class="main">
 
         <div class="topbar">
@@ -310,8 +308,7 @@ th {
             class="search"
             id="search"
             placeholder="Cari nama atau username staff..."
-            oninput="tampilkanStaff()"
-        >
+            oninput="tampilkanStaff()">
 
         <div class="table-container">
             <table>
@@ -333,7 +330,7 @@ th {
     </main>
 </div>
 
-<!-- FORM STAFF -->
+
 <div class="modal" id="modal">
     <div class="modal-content">
 
@@ -382,7 +379,7 @@ th {
 
 <script>
 
-// DATA STAFF AWAL
+
 let dataAwal = [
     {
         nama: "Siti Aurelia",
@@ -407,7 +404,6 @@ let dataAwal = [
     }
 ];
 
-// MENGAMBIL DATA STAFF
 let staff = JSON.parse(localStorage.getItem("staffHelloMell"));
 
 if (staff == null) {
@@ -415,7 +411,6 @@ if (staff == null) {
     localStorage.setItem("staffHelloMell", JSON.stringify(staff));
 }
 
-// MENAMPILKAN STAFF
 function tampilkanStaff() {
 
     let tabel = document.getElementById("tabelStaff");
@@ -457,7 +452,6 @@ function tampilkanStaff() {
     });
 }
 
-// MEMBUKA FORM
 function bukaForm() {
 
     document.getElementById("formStaff").reset();
@@ -471,12 +465,10 @@ function bukaForm() {
     document.getElementById("modal").style.display = "flex";
 }
 
-// MENUTUP FORM
 function tutupForm() {
     document.getElementById("modal").style.display = "none";
 }
 
-// TAMBAH DAN EDIT STAFF
 document.getElementById("formStaff").addEventListener("submit", function(e) {
 
     e.preventDefault();
@@ -489,7 +481,7 @@ document.getElementById("formStaff").addEventListener("submit", function(e) {
     let password = document.getElementById("password").value;
     let komisi = document.getElementById("komisi").value;
 
-    // CEK USERNAME
+  
     let usernameDipakai = staff.some(function(s, i) {
         return s.username.toLowerCase() == username.toLowerCase()
         && i != index;
@@ -532,7 +524,7 @@ document.getElementById("formStaff").addEventListener("submit", function(e) {
 
 });
 
-// EDIT STAFF
+
 function editStaff(index) {
 
     document.getElementById("indexStaff").value = index;
@@ -552,7 +544,7 @@ function editStaff(index) {
     document.getElementById("modal").style.display = "flex";
 }
 
-// HAPUS STAFF
+
 function hapusStaff(index) {
 
     let yakin = confirm("Yakin ingin menghapus staff ini?");
@@ -565,12 +557,12 @@ function hapusStaff(index) {
     }
 }
 
-// SIMPAN DATA
+
 function simpanStaff() {
     localStorage.setItem("staffHelloMell", JSON.stringify(staff));
 }
 
-// MENGAMANKAN TEKS
+
 function aman(teks) {
     return String(teks).replace(/[&<>"']/g, function(huruf) {
         return {
@@ -583,12 +575,12 @@ function aman(teks) {
     });
 }
 
-// LOGOUT
+
 function logoutAdmin() {
     window.location.href = "loginwong.html";
 }
 
-// TAMPILKAN DATA
+
 tampilkanStaff();
 
 </script>

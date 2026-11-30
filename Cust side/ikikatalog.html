@@ -24,7 +24,7 @@ a {
     color: inherit;
 }
 
-/* NAVBAR */
+
 .navbar {
     display: flex;
     align-items: center;
@@ -80,7 +80,6 @@ a {
     color: #5b4149;
 }
 
-/* HEADER */
 .catalog-header {
     padding: 60px 8% 35px;
 }
@@ -101,7 +100,6 @@ a {
     line-height: 1.7;
 }
 
-/* KATALOG */
 .catalog-section {
     padding: 20px 8% 60px;
 }
@@ -148,7 +146,7 @@ a {
     border-color: #d88eaa;
 }
 
-/* CARD */
+
 .catalog-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -200,7 +198,6 @@ a {
     background: #bd718f;
 }
 
-/* LIHAT SELENGKAPNYA */
 .show-more {
     display: block;
     margin: 30px auto 0;
@@ -223,7 +220,6 @@ a {
     color: #88767b;
 }
 
-/* KONSULTASI */
 .konsultasi-banner {
     margin-top: 45px;
     padding: 25px;
@@ -257,7 +253,6 @@ a {
     background: #bd718f;
 }
 
-/* FOOTER */
 .footer {
     background: #f8e8ed;
     margin-top: 40px;
@@ -314,7 +309,6 @@ a {
 
 <body>
 
-<!-- NAVBAR -->
 <header class="navbar">
 
     <div class="logo">Hello <span>Mell.</span></div>
@@ -333,7 +327,6 @@ a {
 
 </header>
 
-<!-- HEADER KATALOG -->
 <section class="catalog-header">
 
     <div class="subtitle">HELLO MELL COLLECTION</div>
@@ -347,7 +340,6 @@ a {
 
 </section>
 
-<!-- KATALOG -->
 <section class="catalog-section">
 
     <div class="catalog-controls">
@@ -356,8 +348,7 @@ a {
             type="text"
             class="search-box"
             id="searchCatalog"
-            placeholder="Cari desain nail art..."
-        >
+            placeholder="Cari desain nail art...">
 
         <div class="filters">
             <button class="filter-btn active" data-filter="all">Semua</button>
@@ -518,7 +509,6 @@ a {
 
 </section>
 
-<!-- FOOTER -->
 <footer class="footer">
 
     <div class="footer-container">
@@ -560,12 +550,6 @@ a {
 
 <script>
 
-/* MENU HP */
-function toggleMenu() {
-    document.getElementById("navLinks").classList.toggle("show");
-}
-
-/* FILTER DAN PENCARIAN */
 const buttons = document.querySelectorAll(".filter-btn");
 const cards = document.querySelectorAll(".catalog-card");
 const search = document.getElementById("searchCatalog");
@@ -609,7 +593,6 @@ function filterCatalog() {
     showMoreBtn.textContent = showAll ? "Sembunyikan" : "Lihat Selengkapnya";
 }
 
-/* TOMBOL KATEGORI */
 buttons.forEach(function(button) {
 
     button.addEventListener("click", function() {
@@ -627,10 +610,8 @@ buttons.forEach(function(button) {
 
 });
 
-/* PENCARIAN */
 search.addEventListener("input", filterCatalog);
 
-/* LIHAT SELENGKAPNYA */
 showMoreBtn.addEventListener("click", function() {
 
     showAll = !showAll;
@@ -649,7 +630,6 @@ if (statusLogin == "true" && role == "pelanggan") {
     navButtons.innerHTML = '<a href="login.html" class="register-btn">Masuk</a>';
 }
 
-/* TAMPILKAN KATALOG */
 filterCatalog();
 
 </script>

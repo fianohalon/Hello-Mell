@@ -28,7 +28,7 @@ button, input, select {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+
 .sidebar {
     width: 220px;
     background: #fdeef3;
@@ -88,7 +88,7 @@ button, input, select {
     cursor: pointer;
 }
 
-/* MAIN */
+
 .main {
     flex: 1;
     padding: 25px 30px;
@@ -130,7 +130,7 @@ button, input, select {
     line-height: 1.6;
 }
 
-/* RINGKASAN */
+
 .summary {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -159,14 +159,14 @@ button, input, select {
     font-size: 12px;
 }
 
-/* DAFTAR RESERVASI */
+
 .reservation-box {
     background: white;
     border: 1px solid #f1e4e8;
     padding: 20px;
 }
 
-/* TAB STATUS */
+
 .status-tabs {
     display: flex;
     gap: 8px;
@@ -193,7 +193,7 @@ button, input, select {
     opacity: 0.8;
 }
 
-/* FILTER */
+
 .filter-area {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
@@ -217,7 +217,7 @@ button, input, select {
     border-color: #d88eaa;
 }
 
-/* TABEL */
+
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -262,7 +262,7 @@ td strong {
     font-size: 11px;
 }
 
-/* LABEL STATUS */
+
 .status-label {
     display: inline-block;
     padding: 7px 10px;
@@ -303,7 +303,7 @@ td strong {
     font-size: 10px;
 }
 
-/* TOMBOL TINDAKAN */
+
 .action-buttons {
     display: flex;
     gap: 6px;
@@ -338,7 +338,7 @@ td strong {
     display: none;
 }
 
-/* PAGINATION */
+
 .table-footer {
     display: flex;
     justify-content: space-between;
@@ -373,7 +373,6 @@ td strong {
 
 <div class="container">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="logo">Hello <span>Mell.</span></div>
@@ -397,7 +396,7 @@ td strong {
 
     </aside>
 
-    <!-- MAIN CONTENT -->
+
     <main class="main">
 
         <div class="topbar">
@@ -418,7 +417,6 @@ td strong {
             </p>
         </div>
 
-        <!-- RINGKASAN -->
         <section class="summary">
 
             <div class="summary-card">
@@ -441,7 +439,6 @@ td strong {
 
         </section>
 
-        <!-- DAFTAR RESERVASI -->
         <section class="reservation-box">
 
             <div class="status-tabs">
@@ -472,7 +469,6 @@ td strong {
 
             </div>
 
-            <!-- PENCARIAN DAN FILTER -->
             <div class="filter-area">
 
                 <input
@@ -497,7 +493,6 @@ td strong {
 
             </div>
 
-            <!-- TABEL RESERVASI -->
             <div class="table-wrapper">
 
                 <table>
@@ -542,7 +537,6 @@ td strong {
 
 <script>
 
-/* AMBIL DATA BOOKING */
 let daftarBooking = JSON.parse(
     localStorage.getItem("bookingHelloMell")
 ) || [];
@@ -551,14 +545,14 @@ let statusAktif = "Semua";
 let halaman = 1;
 let jumlahPerHalaman = 5;
 
-/* DAFTAR STAFF */
+
 let daftarStaff = [
     "Melanie Aurelia",
     "Chloe Dania",
     "Jessica Tan"
 ];
 
-/* SIMPAN DATA */
+
 function simpanBooking() {
     localStorage.setItem(
         "bookingHelloMell",
@@ -566,14 +560,14 @@ function simpanBooking() {
     );
 }
 
-/* FORMAT RUPIAH */
+
 function formatRupiah(angka) {
 
     return "Rp " + Number(angka || 0).toLocaleString("id-ID");
 
 }
 
-/* HITUNG STATUS */
+
 function hitungStatus(status) {
 
     return daftarBooking.filter(function(booking) {
@@ -582,7 +576,7 @@ function hitungStatus(status) {
 
 }
 
-/* TAMPILKAN RINGKASAN */
+
 function tampilkanRingkasan() {
 
     document.getElementById("countSemua").textContent =
@@ -614,7 +608,7 @@ function tampilkanRingkasan() {
 
 }
 
-/* WARNA STATUS */
+
 function warnaStatus(status) {
 
     if (status == "Menunggu Konfirmasi") {
@@ -637,7 +631,7 @@ function warnaStatus(status) {
 
 }
 
-/* TAMPILKAN PILIHAN STAFF */
+
 function pilihanStaff(booking, index) {
 
     let pilihan = '<select class="staff-select" onchange="pilihStaff(' + index + ', this.value)">';
@@ -659,7 +653,7 @@ function pilihanStaff(booking, index) {
 
 }
 
-/* TOMBOL TINDAKAN */
+
 function tombolTindakan(booking, index) {
 
     if (booking.status == "Menunggu Konfirmasi") {
@@ -710,7 +704,7 @@ function tombolTindakan(booking, index) {
 
 }
 
-/* TAMPILKAN TABEL */
+
 function tampilkanBooking() {
 
     let tabel = document.getElementById("bookingTable");
@@ -762,7 +756,7 @@ function tampilkanBooking() {
 
     });
 
-    /* PAGINATION */
+    
     let mulai = (halaman - 1) * jumlahPerHalaman;
     let hasilHalaman = hasilFilter.slice(
         mulai,
@@ -829,11 +823,11 @@ function tampilkanBooking() {
 
     });
 
-    /* PESAN KOSONG */
+
     document.getElementById("emptyMessage").style.display =
         hasilFilter.length == 0 ? "block" : "none";
 
-    /* JUMLAH DATA */
+    
     let awal = hasilFilter.length == 0 ? 0 : mulai + 1;
     let akhir = Math.min(mulai + jumlahPerHalaman, hasilFilter.length);
 
@@ -845,7 +839,7 @@ function tampilkanBooking() {
 
 }
 
-/* PILIH STAFF */
+
 function pilihStaff(index, namaStaff) {
 
     daftarBooking[index].nailArtist = namaStaff;
@@ -855,7 +849,8 @@ function pilihStaff(index, namaStaff) {
 
 }
 
-/* UBAH STATUS */
+
+
 function ubahStatus(index, statusBaru) {
 
     daftarBooking[index].status = statusBaru;
@@ -867,7 +862,8 @@ function ubahStatus(index, statusBaru) {
 
 }
 
-/* GANTI TAB STATUS */
+
+
 let tabStatus = document.querySelectorAll(".status-tab");
 
 tabStatus.forEach(function(tab) {
@@ -889,7 +885,7 @@ tabStatus.forEach(function(tab) {
 
 });
 
-/* PENCARIAN */
+
 document.getElementById("searchBooking").addEventListener("input", function() {
 
     halaman = 1;
@@ -897,7 +893,7 @@ document.getElementById("searchBooking").addEventListener("input", function() {
 
 });
 
-/* FILTER STAFF */
+
 document.getElementById("filterStaff").addEventListener("change", function() {
 
     halaman = 1;
@@ -905,7 +901,7 @@ document.getElementById("filterStaff").addEventListener("change", function() {
 
 });
 
-/* FILTER PEMBAYARAN */
+
 document.getElementById("filterPayment").addEventListener("change", function() {
 
     halaman = 1;
@@ -913,7 +909,7 @@ document.getElementById("filterPayment").addEventListener("change", function() {
 
 });
 
-/* PAGINATION */
+
 function ubahHalaman(arah) {
 
     let jumlahData = daftarBooking.filter(function(booking) {
@@ -940,7 +936,7 @@ function ubahHalaman(arah) {
 
 }
 
-/* KELUAR PORTAL */
+
 function logoutAdmin() {
 
     let yakin = confirm("Yakin ingin keluar dari portal admin?");
@@ -951,7 +947,7 @@ function logoutAdmin() {
 
 }
 
-/* TAMPILKAN SEMUA DATA */
+
 tampilkanRingkasan();
 tampilkanBooking();
 

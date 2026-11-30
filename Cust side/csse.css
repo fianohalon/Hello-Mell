@@ -71,7 +71,7 @@
             background: none;
             cursor: pointer;
         }
-/* CONTENT */
+
 .container {
     max-width: 1200px;
     margin: auto;
@@ -89,7 +89,7 @@
     line-height: 1.2;
 }
 
-/* DAFTAR HARGA */
+
 .price-section {
     margin-bottom: 45px;
 }
@@ -99,7 +99,7 @@
     margin-bottom: 20px;
 }
 
-/* KARTU HARGA */
+
 .price-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -148,7 +148,7 @@
     padding-top: 20px;
 }
 
-/* DETAIL HARGA */
+
 .service-price {
     display: flex;
     flex-direction: column;
@@ -186,7 +186,7 @@
     background: #e9c1d0;
 }
 
-/* FOOTER */
+
 .footer {
     background: #f8e8ed;
     color: #59434b;
@@ -243,81 +243,4 @@
 .footer-bottom p {
     font-size: 13px;
     color: #876c77;
-}
-
-/* TABLET */
-@media (max-width: 900px) {
-
-    .navbar {
-        padding: 20px 6%;
-    }
-
-    .nav-links {
-        gap: 15px;
-    }
-
-    .price-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .footer-container {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-/* HP */
-@media (max-width: 600px) {
-
-    .navbar {
-        flex-wrap: wrap;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        padding: 20px 0;
-        gap: 20px;
-    }
-
-    .nav-links.show {
-        display: flex;
-    }
-
-    .nav-buttons {
-        margin-top: 15px;
-    }
-
-    .container {
-        padding: 25px 15px;
-    }
-
-    .page-title {
-        padding: 25px;
-    }
-
-    .page-title h1 {
-        font-size: 28px;
-    }
-
-    .price-section h2 {
-        font-size: 22px;
-    }
-
-    .price-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .footer {
-        padding: 40px 6% 20px;
-    }
-
-    .footer-container {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
 }

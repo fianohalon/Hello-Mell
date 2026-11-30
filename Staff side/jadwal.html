@@ -24,7 +24,6 @@
             min-height: 100vh;
         }
 
-        /* Sidebar */
         .sidebar {
             width: 220px;
             background: #fdeef3;
@@ -90,7 +89,6 @@
             cursor: pointer;
         }
 
-        /* Main */
         .main {
             flex: 1;
             padding: 30px;
@@ -118,7 +116,6 @@
             font-size: 12px;
         }
 
-        /* Ringkasan */
         .ringkasan {
             display: flex;
             gap: 20px;
@@ -141,7 +138,6 @@
             font-size: 25px;
         }
 
-        /* Daftar Jadwal */
         .bagian {
             background: white;
             padding: 25px;
@@ -211,7 +207,6 @@
 
 <div class="container">
 
-    <!-- Sidebar -->
     <aside class="sidebar">
 
         <div class="logo">Hello <span>Mell.</span></div>
@@ -231,7 +226,6 @@
 
     </aside>
 
-    <!-- Main -->
     <main class="main">
 
         <div class="topbar">
@@ -245,7 +239,6 @@
             </div>
         </div>
 
-        <!-- Ringkasan -->
         <div class="ringkasan">
 
             <div class="ringkasan-item">
@@ -260,7 +253,6 @@
 
         </div>
 
-        <!-- Daftar -->
         <section class="bagian">
 
             <h3>Daftar Reservasi</h3>
@@ -275,7 +267,6 @@
 
 <script>
 
-    // Data contoh jadwal
     let dataJadwal = [
         {
             nama: "Amanda Kusuma",
@@ -323,7 +314,6 @@
         }
     ];
 
-    // Format tanggal
     function formatTanggal(tanggal) {
 
         let date = new Date(tanggal + "T00:00:00");
@@ -337,7 +327,6 @@
 
     }
 
-    // Menampilkan jadwal
     function tampilJadwal() {
 
         let tempat = document.getElementById("daftarJadwal");
@@ -400,10 +389,8 @@
 
     }
 
-    // Jalankan
     tampilJadwal();
 
-    // Keluar
   function logoutStaff() {
     if (confirm("Yakin ingin keluar dari akun?")) {
         localStorage.removeItem("loginStaffHelloMell");

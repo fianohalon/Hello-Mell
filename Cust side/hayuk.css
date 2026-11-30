@@ -11,7 +11,6 @@ body {
     color: #5b4149;
 }
 
-/* HEADER */
 
 .header {
     display: flex;
@@ -42,7 +41,6 @@ body {
     margin-top: 5px;
 }
 
-/* FORM */
 
 .login-container {
     min-height: 80vh;
@@ -99,7 +97,6 @@ form input:focus {
     border-color: #d88eaa;
 }
 
-/* PASSWORD */
 
 .password-label {
     display: flex;
@@ -119,7 +116,6 @@ form input:focus {
     gap: 15px;
 }
 
-/* REMEMBER */
 
 .remember {
     display: flex;
@@ -136,7 +132,7 @@ form input:focus {
     accent-color: #b96f8b;
 }
 
-/* BUTTON */
+
 button {
     width: 100%;
     padding: 15px;
@@ -159,7 +155,6 @@ form button:hover {
     background: #bd718f;
 }
 
-/* LINK AKUN */
 
 .account-link {
     text-align: center;
@@ -173,7 +168,6 @@ form button:hover {
     text-decoration: none;
 }
 
-/* FOOTER */
 
 .footer {
     display: flex;

@@ -364,8 +364,6 @@ body {
 <body>
 
 <div class="container">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="logo">Hello <span>Mell.</span></div>
@@ -387,7 +385,6 @@ body {
 
     </aside>
 
-    <!-- KONTEN -->
     <main class="main">
 
         <div class="topbar">
@@ -404,7 +401,6 @@ body {
             <button class="tombol" onclick="bukaForm()">+ Tambah Desain</button>
         </div>
 
-        <!-- RINGKASAN -->
         <div class="ringkasan">
             <div>
                 <p>Total Desain</p>
@@ -417,7 +413,6 @@ body {
             </div>
         </div>
 
-        <!-- FORM -->
         <div class="form-katalog" id="formKatalog">
 
             <h3 id="judulForm">Tambah Desain Baru</h3>
@@ -467,7 +462,7 @@ body {
             </form>
         </div>
 
-        <!-- PENCARIAN DAN FILTER -->
+
         <div class="kontrol">
 
             <div class="pencarian">
@@ -484,7 +479,6 @@ body {
 
         </div>
 
-        <!-- DAFTAR KATALOG -->
         <div class="daftar-katalog" id="daftarKatalog"></div>
 
     </main>
@@ -492,8 +486,6 @@ body {
 </div>
 
 <script>
-
-// DATA DESAIN AWAL
 let dataAwal = [
     {
         nama: "Milky Nude",
@@ -581,10 +573,10 @@ let dataAwal = [
     }
 ];
 
-// MENGAMBIL DATA LAMA
+
 let dataKatalog = JSON.parse(localStorage.getItem("katalogHelloMell")) || dataAwal;
 
-// MEMPERBAIKI PATH DATA LAMA
+
 dataKatalog.forEach(function(item) {
     if (item.foto) {
         item.foto = item.foto.replace(/^image\//, "");
@@ -594,12 +586,12 @@ dataKatalog.forEach(function(item) {
 let kategoriAktif = "Semua";
 let indexEdit = -1;
 
-// MENYIMPAN DATA
+
 function simpanData() {
     localStorage.setItem("katalogHelloMell", JSON.stringify(dataKatalog));
 }
 
-// MENAMPILKAN KATALOG
+
 function tampilkanKatalog() {
 
     let daftar = document.getElementById("daftarKatalog");
@@ -660,7 +652,7 @@ function tampilkanKatalog() {
 
 }
 
-// MEMBUKA FORM
+
 function bukaForm() {
 
     indexEdit = -1;
@@ -677,7 +669,7 @@ function bukaForm() {
 
 }
 
-// MENUTUP FORM
+
 function tutupForm() {
 
     document.getElementById("formKatalog").style.display = "none";
@@ -687,7 +679,7 @@ function tutupForm() {
 
 }
 
-// MENYIMPAN FORM
+
 document.getElementById("dataForm").addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -718,7 +710,7 @@ document.getElementById("dataForm").addEventListener("submit", function(event) {
 
 });
 
-// EDIT DESAIN
+
 function editDesain(index) {
 
     let item = dataKatalog[index];
@@ -742,7 +734,7 @@ function editDesain(index) {
 
 }
 
-// HAPUS DESAIN
+
 function hapusDesain(index) {
 
     let yakin = confirm("Apakah kamu yakin ingin menghapus desain ini?");
@@ -760,7 +752,7 @@ function hapusDesain(index) {
 
 }
 
-// FILTER KATEGORI
+
 function filterKategori(kategori, tombol) {
 
     kategoriAktif = kategori;
@@ -777,7 +769,7 @@ function filterKategori(kategori, tombol) {
 
 }
 
-// LOGOUT ADMIN
+
 function logoutAdmin() {
 
     let yakin = confirm("Apakah kamu yakin ingin keluar dari portal admin?");
@@ -788,7 +780,7 @@ function logoutAdmin() {
 
 }
 
-// MENAMPILKAN DATA SAAT HALAMAN DIBUKA
+
 tampilkanKatalog();
 
 </script>

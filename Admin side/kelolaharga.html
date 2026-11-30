@@ -24,7 +24,7 @@ body {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+
 .sidebar {
     width: 220px;
     background: #fdeef3;
@@ -84,7 +84,7 @@ body {
     cursor: pointer;
 }
 
-/* MAIN */
+
 .main {
     flex: 1;
     padding: 25px 30px;
@@ -111,7 +111,7 @@ body {
     font-size: 12px;
 }
 
-/* JUDUL */
+
 .header {
     margin-bottom: 25px;
 }
@@ -126,7 +126,7 @@ body {
     font-size: 14px;
 }
 
-/* RINGKASAN */
+
 .ringkasan {
     display: flex;
     gap: 25px;
@@ -149,7 +149,7 @@ body {
     font-size: 25px;
 }
 
-/* TOMBOL DAN SEARCH */
+
 .aksi {
     display: flex;
     justify-content: space-between;
@@ -180,7 +180,7 @@ body {
     background: #bd718f;
 }
 
-/* FORM */
+
 .form-box {
     background: white;
     padding: 25px;
@@ -251,7 +251,7 @@ body {
     cursor: pointer;
 }
 
-/* DAFTAR HARGA */
+
 .bagian-harga {
     margin-bottom: 35px;
 }
@@ -343,8 +343,6 @@ body {
 <body>
 
 <div class="container">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="logo">Hello <span>Mell.</span></div>
@@ -365,8 +363,6 @@ body {
         </div>
 
     </aside>
-
-    <!-- MAIN -->
     <main class="main">
 
         <div class="topbar">
@@ -379,7 +375,6 @@ body {
             <p>Atur harga layanan perawatan kuku dan add-on Hello Mell.</p>
         </div>
 
-        <!-- RINGKASAN -->
         <div class="ringkasan">
 
             <div class="ringkasan-item">
@@ -399,7 +394,6 @@ body {
 
         </div>
 
-        <!-- SEARCH DAN TAMBAH -->
         <div class="aksi">
 
             <input type="text" class="search" id="searchHarga"
@@ -411,8 +405,6 @@ body {
             </button>
 
         </div>
-
-        <!-- FORM TAMBAH / EDIT -->
         <div class="form-box" id="formBox">
 
             <h2 id="judulForm">Tambah Layanan</h2>
@@ -470,7 +462,6 @@ body {
 
         </div>
 
-        <!-- PERAWATAN -->
         <section class="bagian-harga">
 
             <h2>Detail Perawatan Kuku</h2>
@@ -480,7 +471,6 @@ body {
 
         </section>
 
-        <!-- ADD ON -->
         <section class="bagian-harga">
 
             <h2>Add-on & Ekstensi</h2>
@@ -496,7 +486,6 @@ body {
 
 <script>
 
-/* DATA PERAWATAN KUKU */
 const perawatanAwal = [
     {
         nama: "Express Manicure Clean",
@@ -554,7 +543,6 @@ const perawatanAwal = [
     }
 ];
 
-/* DATA ADD-ON */
 const tambahanAwal = [
     {
         nama: "Soft Gel Full Tip Extension",
@@ -630,7 +618,6 @@ const tambahanAwal = [
     }
 ];
 
-/* AMBIL DATA LOCAL STORAGE */
 let dataPerawatan = JSON.parse(
     localStorage.getItem("hargaPerawatanHelloMell")
 );
@@ -655,12 +642,12 @@ if (!dataTambahan) {
     );
 }
 
-/* FORMAT RUPIAH */
+
 function formatRupiah(angka) {
     return "Rp " + Number(angka).toLocaleString("id-ID");
 }
 
-/* TAMPILKAN DATA */
+
 function tampilkanHarga() {
 
     let kata = document.getElementById("searchHarga")
@@ -713,7 +700,7 @@ function tampilkanHarga() {
     dataTambahan.length;
 }
 
-/* MEMBUAT ITEM */
+
 function buatItem(item, kategori, index) {
 
     let satuan = item.satuan ? " / " + item.satuan : "";
@@ -752,7 +739,7 @@ function buatItem(item, kategori, index) {
     `;
 }
 
-/* BUKA FORM TAMBAH */
+
 function bukaForm() {
 
     document.getElementById("formBox").style.display = "block";
@@ -774,7 +761,7 @@ function bukaForm() {
     });
 }
 
-/* TUTUP FORM */
+
 function tutupForm() {
 
     document.getElementById("formBox").style.display = "none";
@@ -782,7 +769,7 @@ function tutupForm() {
     document.getElementById("formHarga").reset();
 }
 
-/* EDIT LAYANAN */
+
 function editLayanan(kategori, index) {
 
     let item;
@@ -822,7 +809,7 @@ function editLayanan(kategori, index) {
     });
 }
 
-/* SIMPAN LAYANAN */
+
 function simpanLayanan(event) {
 
     event.preventDefault();
@@ -900,7 +887,7 @@ function simpanLayanan(event) {
     alert("Layanan berhasil disimpan!");
 }
 
-/* HAPUS LAYANAN */
+
 function hapusLayanan(kategori, index) {
 
     let yakin = confirm("Yakin ingin menghapus layanan ini?");
@@ -926,7 +913,7 @@ function hapusLayanan(kategori, index) {
     alert("Layanan berhasil dihapus!");
 }
 
-/* SIMPAN DATA */
+
 function simpanData() {
 
     localStorage.setItem(
@@ -940,7 +927,7 @@ function simpanData() {
     );
 }
 
-/* LOGOUT */
+
 function logoutAdmin() {
 
     let yakin = confirm("Yakin ingin keluar dari portal admin?");
@@ -950,7 +937,7 @@ function logoutAdmin() {
     }
 }
 
-/* TAMPIL AWAL */
+
 tampilkanHarga();
 
 </script>
